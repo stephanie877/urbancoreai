@@ -22,6 +22,81 @@
   <link rel="icon" href="/favicon.png" type="image/png" />
   <link rel="icon" href="/favicon.ico" sizes="any" />
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "ProfessionalService",
+        "@id": "https://www.urbancoreai.com/#organization",
+        "name": "Urban Core AI Consulting",
+        "url": "https://www.urbancoreai.com/",
+        "description": "Practical AI implementation for AEC and commercial real estate teams. Improve business development, relationship tracking and everyday operations.",
+        "image": "https://www.urbancoreai.com/social-card.png",
+        "email": "hello@urbancoreai.com",
+        "founder": {
+          "@id": "https://www.urbancoreai.com/#founder"
+        },
+        "makesOffer": [
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Business development AI workflows",
+              "description": "AI-assisted workflows for research, relationship tracking, proposal coordination and follow-up.",
+              "provider": {
+                "@id": "https://www.urbancoreai.com/#organization"
+              }
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Operations AI workflows",
+              "description": "Workflows for recurring tasks, document handling and working knowledge, with clear review steps and ownership.",
+              "provider": {
+                "@id": "https://www.urbancoreai.com/#organization"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "@type": "Person",
+        "@id": "https://www.urbancoreai.com/#founder",
+        "name": "Stephanie Cohen",
+        "jobTitle": "Founder",
+        "image": "https://www.urbancoreai.com/stephanie.jpg",
+        "worksFor": {
+          "@id": "https://www.urbancoreai.com/#organization"
+        }
+      },
+      {
+        "@type": "WebSite",
+        "@id": "https://www.urbancoreai.com/#website",
+        "url": "https://www.urbancoreai.com/",
+        "name": "Urban Core AI Consulting",
+        "publisher": {
+          "@id": "https://www.urbancoreai.com/#organization"
+        }
+      },
+      {
+        "@type": "WebPage",
+        "@id": "https://www.urbancoreai.com/#webpage",
+        "url": "https://www.urbancoreai.com/",
+        "name": "AI Consulting for AEC & CRE | Urban Core AI Consulting",
+        "description": "Practical AI implementation for AEC and commercial real estate teams. Improve business development, relationship tracking and everyday operations.",
+        "isPartOf": {
+          "@id": "https://www.urbancoreai.com/#website"
+        },
+        "about": {
+          "@id": "https://www.urbancoreai.com/#organization"
+        }
+      }
+    ]
+  }
+  </script>
 
   <style>
     * { margin: 0; padding: 0; box-sizing: border-box; }
@@ -422,7 +497,7 @@
       Urban Core AI Consulting designs and implements AI systems for architecture, engineering, construction and commercial real estate teams. We help you track opportunities and relationships, support pursuits, and reduce repetitive operational work. We start with how your team works today, then build workflows people can use.
     </p>
     <a href="/contact" class="btn-primary">Tell us what your team needs</a>
-    <a href="#services" class="btn-outline">Explore our work</a>
+    <a href="#services" class="btn-outline">See what we do</a>
     <p class="hero-note">We work with a small number of firms at a time. Start by telling us where your team is losing time or missing opportunities.</p>
   </div>
   <hr class="divider"/>
