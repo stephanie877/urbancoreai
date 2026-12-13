@@ -1,0 +1,10 @@
+# Urban Core AI Consulting
+
+> Practical AI implementation for AEC and commercial real estate teams. Improve business development, relationship tracking and everyday operations.
+
+## Pages
+
+- [Home](https://www.urbancoreai.com/)
+- [Contact](https://www.urbancoreai.com/contact)
+- [Privacy Policy](https://www.urbancoreai.com/privacy)
+- [Terms & Conditions](https://www.urbancoreai.com/terms)
