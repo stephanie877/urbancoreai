@@ -1,0 +1,352 @@
+#!/usr/bin/env python3
+"""Build the /case-studies pages from content/case-studies/*.md.
+
+Run from the repo root:  python3 scripts/build_case_studies.py
+Requires: pip install markdown
+
+Each Markdown file starts with front matter (slug, industry, sector, order,
+date, meta_title, meta_description), then an H1 title, a one-line dek, and
+the body. The script writes case-studies/<slug>.html, case-studies/index.html,
+and refreshes sitemap.xml and llms.txt. Files whose front matter has
+`draft: true` are skipped.
+"""
+import html
+import json
+import re
+from datetime import date
+from pathlib import Path
+
+import markdown
+
+ROOT = Path(__file__).resolve().parent.parent
+SRC = ROOT / "content" / "case-studies"
+OUT = ROOT / "case-studies"
+SITE = "https://www.urbancoreai.com"
+SECTORS = [
+    ("cre", "Commercial Real Estate"),
+    ("aec", "Architecture, Engineering &amp; Construction"),
+    ("other", "Other Industries"),
+]
+
+
+def base_css():
+    """Reuse the homepage stylesheet so every page matches the site."""
+    src = (ROOT / "index.html").read_text()
+    return re.search(r"<style>(.*?)</style>", src, re.S).group(1)
+
+
+ARTICLE_CSS = """
+    .crumbs { font-size: 0.8rem; color: var(--text-light); margin-bottom: 28px; }
+    .crumbs a { color: var(--text-secondary); text-decoration: none; }
+    .crumbs a:hover { color: var(--text); }
+    .cs-hero { padding: 72px 60px 48px; max-width: 860px; margin: 0 auto; }
+    .cs-hero h1 { font-size: clamp(2rem, 3.6vw, 3rem); letter-spacing: -1px; max-width: 820px; margin-bottom: 20px; }
+    .cs-dek { font-size: 1.15rem; color: var(--text-secondary); line-height: 1.75; max-width: 720px; }
+    .glance { max-width: 860px; margin: 0 auto 8px; padding: 0 60px; }
+    .glance-card { background: var(--warm-white); border: 1px solid var(--border); border-radius: 12px; padding: 28px 32px; }
+    .glance-card h2 { font-size: 0.72rem; font-weight: 700; letter-spacing: 2.5px; text-transform: uppercase; color: var(--taupe-dark); margin-bottom: 16px; }
+    .glance-card dl { display: grid; grid-template-columns: 170px 1fr; gap: 10px 24px; font-size: 0.92rem; }
+    .glance-card dt { font-weight: 600; color: var(--text); }
+    .glance-card dd { color: var(--text-secondary); }
+    .glance-card .key-result dd { color: var(--text); font-weight: 600; }
+    .cs-body { max-width: 860px; margin: 0 auto; padding: 48px 60px 88px; }
+    .cs-body h2 { font-size: clamp(1.4rem, 2.2vw, 1.8rem); letter-spacing: -0.5px; margin: 48px 0 16px; }
+    .cs-body p, .cs-body li { font-size: 1.02rem; line-height: 1.85; color: var(--text); }
+    .cs-body p { margin-bottom: 18px; }
+    .cs-body ul, .cs-body ol { margin: 0 0 22px 22px; }
+    .cs-body li { margin-bottom: 10px; padding-left: 4px; }
+    .cs-body strong { color: var(--text); }
+    .related { background: var(--warm-white); }
+    .hub-group { margin-top: 64px; }
+    .hub-group:first-of-type { margin-top: 32px; }
+    .hub-group h2 { font-size: 1.4rem; margin-bottom: 0; }
+    @media (max-width: 768px) {
+      .cs-hero { padding: 48px 24px 32px; }
+      .glance, .cs-body { padding-left: 24px; padding-right: 24px; }
+      .glance-card dl { grid-template-columns: 1fr; gap: 2px 0; }
+      .glance-card dd { margin-bottom: 10px; }
+    }
+"""
+
+NAV = """  <a href="#main" class="skip-link">Skip to content</a>
+
+  <nav aria-label="Main">
+    <a href="/" class="logo-wrap">
+      <span class="logo-text" style="font-size:1.25rem;font-weight:700;letter-spacing:-0.4px;color:#2d3a47;white-space:nowrap;">Urban Core <span style="color:#8494a3;font-weight:600;">AI Consulting</span></span>
+    </a>
+    <button class="nav-toggle" type="button" aria-label="Menu" aria-expanded="false" aria-controls="nav-links">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+    <div class="nav-links" id="nav-links">
+      <a href="/#services">What We Do</a>
+      <a href="/case-studies">Case Studies</a>
+      <a href="/#approach">Our Approach</a>
+      <a href="/#about">About</a>
+      <a href="/contact" class="nav-cta">Get In Touch</a>
+    </div>
+  </nav>
+"""
+
+CTA = """  <div class="cta-section">
+    <div class="container">
+      <h2>Facing something similar?</h2>
+      <p>Tell us about your business development or operations problem, the tools you use today and what you want to change. We'll start by understanding the work.</p>
+      <a href="/contact" class="btn-light">Email the Urban Core team</a>
+      <p class="cta-alt">Prefer email? <a href="mailto:hello@urbancoreai.com" class="cta-email-link">hello@urbancoreai.com</a></p>
+      <div class="cta-locations">Offices in Denver, CO &nbsp;·&nbsp; Vancouver, BC</div>
+    </div>
+  </div>
+"""
+
+FOOTER = """  <footer>
+    <span>© 2026 Urban Core AI Consulting · Denver, CO &amp; Vancouver, BC</span>
+    <span>
+      <a href="mailto:hello@urbancoreai.com">hello@urbancoreai.com</a>
+      &nbsp;·&nbsp;
+      <a href="/outreachpolicy">Outreach Policy</a>
+      &nbsp;·&nbsp;
+      <a href="/privacy">Privacy Policy</a>
+      &nbsp;·&nbsp;
+      <a href="/terms">Terms &amp; Conditions</a>
+    </span>
+  </footer>
+
+  <script>
+    (function () {
+      var btn = document.querySelector('.nav-toggle');
+      var menu = document.getElementById('nav-links');
+      if (!btn || !menu) return;
+      function setOpen(open) {
+        menu.classList.toggle('open', open);
+        btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      }
+      btn.addEventListener('click', function () { setOpen(!menu.classList.contains('open')); });
+      menu.addEventListener('click', function (e) { if (e.target.tagName === 'A') setOpen(false); });
+      document.addEventListener('keydown', function (e) { if (e.key === 'Escape') setOpen(false); });
+    })();
+  </script>
+"""
+
+
+def head(title, description, url, schema, css):
+    t, d = html.escape(title), html.escape(description)
+    return f"""<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-TQ3EXRY246"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){{dataLayer.push(arguments);}}
+    gtag('js', new Date());
+    gtag('config', 'G-TQ3EXRY246');
+  </script>
+  <title>{t}</title>
+  <meta name="description" content="{d}" />
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="{url}" />
+  <meta property="og:site_name" content="Urban Core AI Consulting" />
+  <meta property="og:title" content="{t}" />
+  <meta property="og:description" content="{d}" />
+  <meta property="og:image" content="{SITE}/social-card.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="{t}" />
+  <meta name="twitter:description" content="{d}" />
+  <meta name="twitter:image" content="{SITE}/social-card.png" />
+  <link rel="canonical" href="{url}" />
+  <link rel="icon" href="/favicon.png" type="image/png" />
+  <link rel="icon" href="/favicon.ico" sizes="any" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+  <script type="application/ld+json">
+{json.dumps(schema, indent=2)}
+  </script>
+  <style>{css}{ARTICLE_CSS}  </style>
+</head>
+<body>
+"""
+
+
+def parse(path):
+    text = path.read_text()
+    fm_raw, body = re.match(r"---\n(.*?)\n---\n(.*)", text, re.S).groups()
+    fm = dict(line.split(": ", 1) for line in fm_raw.strip().splitlines())
+    lines = body.strip().splitlines()
+    title = lines[0].lstrip("# ").strip()
+    dek = lines[1].strip()
+    rest = "\n".join(lines[2:])
+    # Split out the "At a Glance" list.
+    m = re.search(r"## At a Glance\n(.*?)\n(?=## )", rest, re.S)
+    glance = []
+    for item in re.findall(r"^- (.+)$", m.group(1), re.M):
+        k, v = item.split(": ", 1)
+        glance.append((k.strip(), v.strip()))
+    rest = rest[: m.start()] + rest[m.end():]
+    # Blank line before lists and headings so Markdown parses them.
+    rest = re.sub(r"\n(## )", r"\n\n\1", rest)
+    rest = re.sub(r"([^\n])\n(- |1\. )", r"\1\n\n\2", rest)
+    body_html = markdown.markdown(rest, extensions=["sane_lists"])
+    return dict(fm, title=title, dek=dek, glance=glance, body=body_html,
+                key_result=dict(glance).get("Key result", ""))
+
+
+def card(cs, show_result=True):
+    res = f'<div class="result"><strong>Result:</strong> {html.escape(cs["key_result"])}</div>' if show_result and cs["key_result"] else ""
+    return (f'        <a class="cs-card" href="/case-studies/{cs["slug"]}">\n'
+            f'          <div class="tag">{html.escape(cs["industry"])}</div>\n'
+            f'          <h3>{html.escape(cs["title"])}</h3>\n'
+            f'          <p>{html.escape(cs["dek"])}</p>\n'
+            f'          {res}\n'
+            f'          <div class="more">Read the case study →</div>\n'
+            f'        </a>\n')
+
+
+def org_ref():
+    return {"@type": "Organization", "@id": f"{SITE}/#organization", "name": "Urban Core AI Consulting", "url": f"{SITE}/"}
+
+
+def build_article(cs, all_cs, css):
+    url = f"{SITE}/case-studies/{cs['slug']}"
+    schema = {"@context": "https://schema.org", "@graph": [
+        {"@type": "Article", "headline": cs["title"], "description": cs["meta_description"],
+         "datePublished": cs["date"], "dateModified": cs["date"], "url": url,
+         "mainEntityOfPage": url, "image": f"{SITE}/social-card.png",
+         "author": {"@type": "Person", "@id": f"{SITE}/#founder", "name": "Stephanie Cohen"},
+         "publisher": org_ref(), "about": cs["industry"]},
+        {"@type": "BreadcrumbList", "itemListElement": [
+            {"@type": "ListItem", "position": 1, "name": "Home", "item": f"{SITE}/"},
+            {"@type": "ListItem", "position": 2, "name": "Case Studies", "item": f"{SITE}/case-studies"},
+            {"@type": "ListItem", "position": 3, "name": cs["title"], "item": url}]}]}
+    rows = "\n".join(
+        f'          <div{" class=\"key-result\"" if k == "Key result" else ""}><dt>{html.escape(k)}</dt><dd>{html.escape(v)}</dd></div>'
+        for k, v in cs["glance"])
+    others = [o for o in all_cs if o["slug"] != cs["slug"]]
+    others.sort(key=lambda o: (o["sector"] != cs["sector"], int(o["order"])))
+    related = "".join(card(o, show_result=False) for o in others[:3])
+    return (head(cs["meta_title"], cs["meta_description"], url, schema, css) + NAV +
+f"""
+  <main id="main">
+  <article>
+    <header class="cs-hero">
+      <div class="crumbs"><a href="/">Home</a> / <a href="/case-studies">Case Studies</a> / {html.escape(cs["industry"])}</div>
+      <div class="hero-label">Case Study · {html.escape(cs["industry"])}</div>
+      <h1>{html.escape(cs["title"])}</h1>
+      <p class="cs-dek">{html.escape(cs["dek"])}</p>
+    </header>
+    <div class="glance">
+      <div class="glance-card">
+        <h2>At a Glance</h2>
+        <dl>
+{rows.replace("<div", "<div style=\"display:contents\"")}
+        </dl>
+      </div>
+    </div>
+    <div class="cs-body">
+{cs["body"]}
+    </div>
+  </article>
+
+  <section class="related">
+    <div class="container">
+      <div class="section-label">More Case Studies</div>
+      <h2>Related work</h2>
+      <div class="card-grid">
+{related}      </div>
+    </div>
+  </section>
+
+{CTA}
+  </main>
+
+{FOOTER}
+</body>
+</html>
+""")
+
+
+def build_hub(all_cs, css):
+    url = f"{SITE}/case-studies"
+    title = "Case Studies: AI, CRM and Automation for AEC and CRE Firms | Urban Core AI"
+    desc = ("Client case studies from Urban Core AI Consulting: CRM migrations, data verification, "
+            "BD automation and AI workflows for commercial real estate, architecture and engineering firms.")
+    schema = {"@context": "https://schema.org", "@graph": [
+        {"@type": "CollectionPage", "name": "Case Studies", "url": url, "description": desc,
+         "isPartOf": {"@id": f"{SITE}/#website"}, "publisher": org_ref(),
+         "hasPart": [{"@type": "Article", "headline": c["title"], "url": f"{SITE}/case-studies/{c['slug']}"} for c in all_cs]},
+        {"@type": "BreadcrumbList", "itemListElement": [
+            {"@type": "ListItem", "position": 1, "name": "Home", "item": f"{SITE}/"},
+            {"@type": "ListItem", "position": 2, "name": "Case Studies", "item": url}]}]}
+    groups = ""
+    for key, label in SECTORS:
+        items = [c for c in all_cs if c["sector"] == key]
+        if not items:
+            continue
+        groups += (f'      <div class="hub-group">\n        <h2>{label}</h2>\n        <div class="card-grid">\n'
+                   + "".join(card(c) for c in items) + "        </div>\n      </div>\n")
+    return (head(title, desc, url, schema, css) + NAV +
+f"""
+  <main id="main">
+  <div class="hero">
+    <div class="crumbs"><a href="/">Home</a> / Case Studies</div>
+    <div class="hero-label">Case Studies</div>
+    <h1>Work for firms where <em>relationships win work.</em></h1>
+    <p class="hero-sub">CRM migrations, data verification, business development automation and AI workflows for commercial real estate, architecture and engineering firms. Clients are anonymized; the numbers are real.</p>
+  </div>
+  <hr class="divider"/>
+  <section>
+    <div class="container">
+{groups}    </div>
+  </section>
+
+{CTA}
+  </main>
+
+{FOOTER}
+</body>
+</html>
+""")
+
+
+def refresh_sitemap(all_cs):
+    today = date.today().isoformat()
+    urls = [("/", today), ("/case-studies", today)]
+    urls += [(f"/case-studies/{c['slug']}", c["date"]) for c in all_cs]
+    urls += [("/contact", today), ("/privacy", today), ("/terms", today)]
+    body = "".join(f"  <url>\n    <loc>{SITE}{u}</loc>\n    <lastmod>{d}</lastmod>\n  </url>\n" for u, d in urls)
+    (ROOT / "sitemap.xml").write_text(
+        '<?xml version="1.0" encoding="UTF-8"?>\n'
+        '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + body + "</urlset>\n")
+
+
+def refresh_llms(all_cs):
+    lines = ["# Urban Core AI Consulting", "",
+             "> Practical AI and CRM implementation for AEC and commercial real estate teams. "
+             "Improve business development, relationship tracking and everyday operations. "
+             "Offices in Denver, CO and Vancouver, BC.", "",
+             "## Pages", "",
+             f"- [Home]({SITE}/)", f"- [Case Studies]({SITE}/case-studies)", f"- [Contact]({SITE}/contact)", "",
+             "## Case Studies", ""]
+    lines += [f"- [{c['title']}]({SITE}/case-studies/{c['slug']}): {c['key_result']}" for c in all_cs]
+    lines += ["", "## Policies", "", f"- [Privacy Policy]({SITE}/privacy)", f"- [Terms & Conditions]({SITE}/terms)", ""]
+    (ROOT / "llms.txt").write_text("\n".join(lines))
+
+
+def main():
+    css = base_css()
+    all_cs = [parse(p) for p in sorted(SRC.glob("*.md"))]
+    all_cs = [c for c in all_cs if c.get("draft", "false").lower() != "true"]
+    all_cs.sort(key=lambda c: int(c["order"]))
+    OUT.mkdir(exist_ok=True)
+    for cs in all_cs:
+        (OUT / f"{cs['slug']}.html").write_text(build_article(cs, all_cs, css))
+    (OUT / "index.html").write_text(build_hub(all_cs, css))
+    refresh_sitemap(all_cs)
+    refresh_llms(all_cs)
+    print(f"Built {len(all_cs)} case studies + hub")
+
+
+if __name__ == "__main__":
+    main()

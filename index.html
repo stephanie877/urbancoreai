@@ -383,6 +383,16 @@
     .approach-item h3 { font-size: 1rem; font-weight: 700; margin-bottom: 10px; }
     .approach-item p { font-size: 0.88rem; color: var(--text-secondary); line-height: 1.7; }
 
+    /* CASE STUDY CARDS */
+    .card-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 20px; margin-top: 36px; }
+    .cs-card { display: flex; flex-direction: column; background: #fff; border: 1px solid var(--border); border-radius: 12px; padding: 28px; text-decoration: none; color: var(--text); transition: box-shadow 0.15s, border-color 0.15s; }
+    .cs-card:hover { box-shadow: var(--shadow-md); border-color: var(--slate); }
+    .cs-card .tag { font-size: 0.68rem; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: var(--taupe-dark); margin-bottom: 12px; }
+    .cs-card h3 { font-size: 1.05rem; font-weight: 700; line-height: 1.35; margin-bottom: 10px; }
+    .cs-card p { font-size: 0.88rem; color: var(--text-secondary); line-height: 1.65; flex: 1; }
+    .cs-card .result { margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--border-light); font-size: 0.84rem; color: var(--text); }
+    .cs-card .more { margin-top: 14px; font-size: 0.85rem; font-weight: 600; color: var(--slate-dark); }
+
     /* ABOUT */
     .about-inner {
       display: grid;
@@ -489,6 +499,7 @@
     </button>
     <div class="nav-links" id="nav-links">
       <a href="#services">What We Do</a>
+      <a href="/case-studies">Case Studies</a>
       <a href="#approach">Our Approach</a>
       <a href="#about">About</a>
       <a href="/contact" class="nav-cta">Get In Touch</a>
@@ -586,6 +597,36 @@
           <p>We document the workflow, clarify ownership and provide practical training so your team can use it.</p>
         </div>
       </div>
+    </div>
+  </section>
+
+  <!-- CASE STUDIES -->
+  <section id="work">
+    <div class="container">
+      <div class="section-label">Recent Work</div>
+      <h2>CRM, data and automation<br/><em>for AEC and CRE firms.</em></h2>
+      <p class="section-desc">A few recent engagements. Clients are anonymized; the numbers are real.</p>
+      <div class="card-grid">
+        <a class="cs-card" href="/case-studies/cre-data-verification-before-crm-migration">
+          <div class="tag">Commercial Real Estate</div>
+          <h3>How a CRE brokerage avoided migrating 20 years of bad data</h3>
+          <p>Ownership records were checked against county data before a CRM migration. 78% disagreed with the county.</p>
+          <div class="more">Read the case study →</div>
+        </a>
+        <a class="cs-card" href="/case-studies/architecture-firm-gohighlevel-crm">
+          <div class="tag">Architecture</div>
+          <h3>How an architecture firm put its relationships and pipeline in one place</h3>
+          <p>About 3,600 contacts and 90 open pursuits in one CRM, with proposal follow-up prompted automatically.</p>
+          <div class="more">Read the case study →</div>
+        </a>
+        <a class="cs-card" href="/case-studies/cre-brokerage-email-deal-document-recovery">
+          <div class="tag">Commercial Real Estate</div>
+          <h3>How a brokerage got 6,400 deal documents out of one broker's inbox</h3>
+          <p>Deal files that lived only in Outlook are now filed by property and linked to the emails they came from.</p>
+          <div class="more">Read the case study →</div>
+        </a>
+      </div>
+      <p style="margin-top:32px;"><a href="/case-studies" class="btn-outline" style="margin-left:0;">See all case studies</a></p>
     </div>
   </section>
 

@@ -1,10 +1,24 @@
 # Urban Core AI Consulting
 
-> Practical AI implementation for AEC and commercial real estate teams. Improve business development, relationship tracking and everyday operations.
+> Practical AI and CRM implementation for AEC and commercial real estate teams. Improve business development, relationship tracking and everyday operations. Offices in Denver, CO and Vancouver, BC.
 
 ## Pages
 
 - [Home](https://www.urbancoreai.com/)
+- [Case Studies](https://www.urbancoreai.com/case-studies)
 - [Contact](https://www.urbancoreai.com/contact)
+
+## Case Studies
+
+- [How a CRE Brokerage Avoided Migrating 20 Years of Bad Data](https://www.urbancoreai.com/case-studies/cre-data-verification-before-crm-migration): Roughly 18,000 properties with independently verified ownership, and a firm now live in its new CRM
+- [How a Mountain West Brokerage Turned Twenty Years of Deal History Into Data Its Brokers Trust](https://www.urbancoreai.com/case-studies/cre-brokerage-gohighlevel-crm-migration): Twenty years of property, contact and deal history in one verified system, with follow-up reminders, call suppression and listing-stage updates running on their own
+- [How an Architecture Firm Put Its Relationships and Pipeline in One Place](https://www.urbancoreai.com/case-studies/architecture-firm-gohighlevel-crm): About 3,600 contacts and about 90 open opportunities now live in one shared system, with proposal follow-up prompted automatically
+- [How a Commercial Real Estate Brokerage Got Thousands of Deal Documents Out of One Broker's Inbox](https://www.urbancoreai.com/case-studies/cre-brokerage-email-deal-document-recovery): More than 6,400 deal documents recovered from about 450 deal folders, each linked back to the emails it came from
+- [How a Capital-Raising Firm Turned Years of Scattered Investor Contacts Into One System in Three Weeks](https://www.urbancoreai.com/case-studies/cre-capital-raising-copper-crm): From roughly 120 usable records to 1,150+ contacts and 575 companies in one searchable system
+- [How a Structural Engineering Firm Stopped Needing a Developer to Change a Sentence](https://www.urbancoreai.com/case-studies/structural-engineering-website-migration): The marketing lead now updates the site unaided
+- [How a Family-Run Vehicle Service Business Stopped Advertising Work It Couldn't Take](https://www.urbancoreai.com/case-studies/vehicle-service-web-platform-subscription-billing): One pricing engine behind every quote and every invoice, so an underpriced plan fails the build instead of quietly costing the shop money
+
+## Policies
+
 - [Privacy Policy](https://www.urbancoreai.com/privacy)
 - [Terms & Conditions](https://www.urbancoreai.com/terms)
