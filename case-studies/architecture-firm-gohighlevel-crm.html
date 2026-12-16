@@ -358,6 +358,13 @@
     .approach-item h3 { font-size: 1rem; font-weight: 700; margin-bottom: 10px; }
     .approach-item p { font-size: 0.88rem; color: var(--text-secondary); line-height: 1.7; }
 
+    .site-links { display: grid; grid-template-columns: repeat(4, 1fr); gap: 32px; padding: 56px 60px 40px; border-top: 1px solid var(--border); background: #fff; }
+    .site-links h4 { font-size: 0.7rem; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: var(--taupe-dark); margin-bottom: 14px; }
+    .site-links a { display: block; font-size: 0.88rem; color: var(--text-secondary); text-decoration: none; padding: 4px 0; }
+    .site-links a:hover { color: var(--text); }
+    @media (max-width: 768px) { .site-links { grid-template-columns: 1fr 1fr; padding: 40px 24px 24px; } }
+    .audience-list a, .lane-note a, .about-text a { color: inherit; text-decoration: underline; text-decoration-color: var(--taupe); text-underline-offset: 3px; }
+    .audience-list a:hover, .lane-note a:hover { color: var(--slate-dark); }
     /* CASE STUDY CARDS */
     .card-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 20px; margin-top: 36px; }
     .cs-card { display: flex; flex-direction: column; background: #fff; border: 1px solid var(--border); border-radius: 12px; padding: 28px; text-decoration: none; color: var(--text); transition: box-shadow 0.15s, border-color 0.15s; }
@@ -482,6 +489,17 @@
     .cs-body li { margin-bottom: 10px; padding-left: 4px; }
     .cs-body strong { color: var(--text); }
     .related { background: var(--warm-white); }
+    .site-links { display: grid; grid-template-columns: repeat(4, 1fr); gap: 32px; padding: 56px 60px 40px; border-top: 1px solid var(--border); background: #fff; }
+    .site-links h4 { font-size: 0.7rem; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: var(--taupe-dark); margin-bottom: 14px; }
+    .site-links a { display: block; font-size: 0.88rem; color: var(--text-secondary); text-decoration: none; padding: 4px 0; }
+    .site-links a:hover { color: var(--text); }
+    .faq { border-top: 1px solid var(--border); margin-top: 8px; }
+    .faq details { border-bottom: 1px solid var(--border); padding: 18px 0; }
+    .faq summary { cursor: pointer; font-weight: 600; font-size: 1.02rem; list-style: none; display: flex; justify-content: space-between; gap: 16px; }
+    .faq summary::after { content: "+"; color: var(--taupe-dark); font-weight: 400; font-size: 1.3rem; line-height: 1; }
+    .faq details[open] summary::after { content: "\2013"; }
+    .faq details p { margin: 12px 0 0; }
+    .page-cta { margin-top: 36px; }
     .hub-group { margin-top: 64px; }
     .hub-group:first-of-type { margin-top: 32px; }
     .hub-group h2 { font-size: 1.4rem; margin-bottom: 0; }
@@ -490,6 +508,7 @@
       .glance, .cs-body { padding-left: 24px; padding-right: 24px; }
       .glance-card dl { grid-template-columns: 1fr; gap: 2px 0; }
       .glance-card dd { margin-bottom: 10px; }
+      .site-links { grid-template-columns: 1fr 1fr; padding: 40px 24px 24px; }
     }
   </style>
 </head>
@@ -619,6 +638,12 @@
 
   </main>
 
+  <div class="site-links">
+    <div><h4>Services</h4><a href="/services/crm-implementation">CRM Implementation</a><a href="/services/ai-agents">AI Agents &amp; Automation</a><a href="/services/ai-strategy">AI Strategy &amp; Readiness</a></div>
+    <div><h4>Industries</h4><a href="/industries/architecture">Architecture</a><a href="/industries/engineering">Engineering</a><a href="/industries/construction">Construction</a><a href="/industries/commercial-real-estate">Commercial Real Estate</a></div>
+    <div><h4>Company</h4><a href="/about">About</a><a href="/case-studies">Case Studies</a><a href="/contact">Contact</a></div>
+    <div><h4>Locations</h4><a href="/ai-consultant-denver">Denver, CO</a><a href="/ai-consultant-vancouver">Vancouver, BC</a></div>
+  </div>
   <footer>
     <span>© 2026 Urban Core AI Consulting · Denver, CO &amp; Vancouver, BC</span>
     <span>

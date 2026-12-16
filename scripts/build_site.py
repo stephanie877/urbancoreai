@@ -1,7 +1,11 @@
 #!/usr/bin/env python3
-"""Build the /case-studies pages from content/case-studies/*.md.
+"""Build the generated pages of urbancoreai.com.
 
-Run from the repo root:  python3 scripts/build_case_studies.py
+Sources:
+  content/case-studies/*.md  -> case-studies/<slug>.html and case-studies/index.html
+  content/pages/*.md         -> <path>.html (services, industries, about, locations)
+
+Run from the repo root:  python3 scripts/build_site.py
 Requires: pip install markdown
 
 Each Markdown file starts with front matter (slug, industry, sector, order,
@@ -57,6 +61,17 @@ ARTICLE_CSS = """
     .cs-body li { margin-bottom: 10px; padding-left: 4px; }
     .cs-body strong { color: var(--text); }
     .related { background: var(--warm-white); }
+    .site-links { display: grid; grid-template-columns: repeat(4, 1fr); gap: 32px; padding: 56px 60px 40px; border-top: 1px solid var(--border); background: #fff; }
+    .site-links h4 { font-size: 0.7rem; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: var(--taupe-dark); margin-bottom: 14px; }
+    .site-links a { display: block; font-size: 0.88rem; color: var(--text-secondary); text-decoration: none; padding: 4px 0; }
+    .site-links a:hover { color: var(--text); }
+    .faq { border-top: 1px solid var(--border); margin-top: 8px; }
+    .faq details { border-bottom: 1px solid var(--border); padding: 18px 0; }
+    .faq summary { cursor: pointer; font-weight: 600; font-size: 1.02rem; list-style: none; display: flex; justify-content: space-between; gap: 16px; }
+    .faq summary::after { content: "+"; color: var(--taupe-dark); font-weight: 400; font-size: 1.3rem; line-height: 1; }
+    .faq details[open] summary::after { content: "\\2013"; }
+    .faq details p { margin: 12px 0 0; }
+    .page-cta { margin-top: 36px; }
     .hub-group { margin-top: 64px; }
     .hub-group:first-of-type { margin-top: 32px; }
     .hub-group h2 { font-size: 1.4rem; margin-bottom: 0; }
@@ -65,6 +80,7 @@ ARTICLE_CSS = """
       .glance, .cs-body { padding-left: 24px; padding-right: 24px; }
       .glance-card dl { grid-template-columns: 1fr; gap: 2px 0; }
       .glance-card dd { margin-bottom: 10px; }
+      .site-links { grid-template-columns: 1fr 1fr; padding: 40px 24px 24px; }
     }
 """
 
@@ -98,7 +114,15 @@ CTA = """  <div class="cta-section">
   </div>
 """
 
-FOOTER = """  <footer>
+SITE_LINKS = """  <div class="site-links">
+    <div><h4>Services</h4><a href="/services/crm-implementation">CRM Implementation</a><a href="/services/ai-agents">AI Agents &amp; Automation</a><a href="/services/ai-strategy">AI Strategy &amp; Readiness</a></div>
+    <div><h4>Industries</h4><a href="/industries/architecture">Architecture</a><a href="/industries/engineering">Engineering</a><a href="/industries/construction">Construction</a><a href="/industries/commercial-real-estate">Commercial Real Estate</a></div>
+    <div><h4>Company</h4><a href="/about">About</a><a href="/case-studies">Case Studies</a><a href="/contact">Contact</a></div>
+    <div><h4>Locations</h4><a href="/ai-consultant-denver">Denver, CO</a><a href="/ai-consultant-vancouver">Vancouver, BC</a></div>
+  </div>
+"""
+
+FOOTER = SITE_LINKS + """  <footer>
     <span>© 2026 Urban Core AI Consulting · Denver, CO &amp; Vancouver, BC</span>
     <span>
       <a href="mailto:hello@urbancoreai.com">hello@urbancoreai.com</a>
@@ -310,10 +334,99 @@ f"""
 """)
 
 
-def refresh_sitemap(all_cs):
+PAGES_SRC = ROOT / "content" / "pages"
+
+
+def parse_page(path):
+    text = path.read_text()
+    fm_raw, body = re.match(r"---\n(.*?)\n---\n(.*)", text, re.S).groups()
+    fm = dict(line.split(": ", 1) for line in fm_raw.strip().splitlines())
+    faqs = []
+    m = re.search(r"\n## Frequently Asked Questions\n(.*)$", body, re.S)
+    if m:
+        for q, a in re.findall(r"### (.+?)\n(.*?)(?=\n### |\Z)", m.group(1), re.S):
+            faqs.append((q.strip(), a.strip()))
+        body = body[: m.start()]
+    body = re.sub(r"([^\n])\n(- |1\. )", r"\1\n\n\2", body)
+    fm["body"] = markdown.markdown(body, extensions=["sane_lists"])
+    fm["faqs"] = faqs
+    return fm
+
+
+def build_page(pg, all_cs, css):
+    url = f"{SITE}/{pg['path']}"
+    graph = [{"@type": "BreadcrumbList", "itemListElement": [
+        {"@type": "ListItem", "position": 1, "name": "Home", "item": f"{SITE}/"},
+        {"@type": "ListItem", "position": 2, "name": pg["crumb"], "item": url}]}]
+    kind = pg.get("schema", "WebPage")
+    if kind == "Service":
+        graph.append({"@type": "Service", "name": pg["service_name"], "serviceType": pg["service_name"],
+                      "description": pg["meta_description"], "url": url, "provider": org_ref(),
+                      "areaServed": [{"@type": "Country", "name": "United States"}, {"@type": "Country", "name": "Canada"}],
+                      "audience": {"@type": "BusinessAudience", "name": pg.get("audience", "AEC and commercial real estate firms")}})
+    elif kind == "AboutPage":
+        graph.append({"@type": "AboutPage", "name": pg["meta_title"], "url": url,
+                      "mainEntity": {"@id": f"{SITE}/#founder"}, "about": org_ref()})
+    else:
+        graph.append({"@type": "WebPage", "name": pg["meta_title"], "url": url, "description": pg["meta_description"],
+                      "isPartOf": {"@id": f"{SITE}/#website"}, "about": org_ref()})
+    if pg["faqs"]:
+        graph.append({"@type": "FAQPage", "mainEntity": [
+            {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": re.sub(r"<[^>]+>", "", markdown.markdown(a))}}
+            for q, a in pg["faqs"]]})
+    schema = {"@context": "https://schema.org", "@graph": graph}
+    faq_html = ""
+    if pg["faqs"]:
+        items = "".join(f"      <details><summary>{html.escape(q)}</summary>{markdown.markdown(a)}</details>\n" for q, a in pg["faqs"])
+        faq_html = f"    <h2>Frequently asked questions</h2>\n    <div class=\"faq\">\n{items}    </div>\n"
+    related = ""
+    sectors = [x.strip() for x in pg.get("related", "").split(",") if x.strip()]
+    if sectors:
+        picks = [c for c in all_cs if c["sector"] in sectors or c["slug"] in sectors]
+        picks.sort(key=lambda c: (c["slug"] not in sectors, int(c["order"])))
+        if picks:
+            related = (f"""  <section class="related">
+    <div class="container">
+      <div class="section-label">Case Studies</div>
+      <h2>{html.escape(pg.get("related_heading", "Related work"))}</h2>
+      <div class="card-grid">
+""" + "".join(card(c) for c in picks[:3]) + """      </div>
+    </div>
+  </section>
+""")
+    crumb_mid = ""
+    if "/" in pg["path"]:
+        sec = pg["path"].split("/")[0]
+        crumb_mid = f'{sec.capitalize()} / '
+    return (head(pg["meta_title"], pg["meta_description"], url, schema, css) + NAV +
+f"""
+  <main id="main">
+  <header class="cs-hero">
+    <div class="crumbs"><a href="/">Home</a> / {crumb_mid}{html.escape(pg["crumb"])}</div>
+    <div class="hero-label">{pg["label"]}</div>
+    <h1>{pg["h1"]}</h1>
+    <p class="cs-dek">{pg["dek"]}</p>
+    <p class="page-cta"><a href="/contact" class="btn-primary">Email the Urban Core team</a><a href="/case-studies" class="btn-outline">See case studies</a></p>
+  </header>
+  <div class="cs-body" style="padding-top:8px;">
+{pg["body"]}
+{faq_html}  </div>
+
+{related}
+{CTA}
+  </main>
+
+{FOOTER}
+</body>
+</html>
+""")
+
+
+def refresh_sitemap(all_cs, pages=()):
     today = date.today().isoformat()
     urls = [("/", today), ("/case-studies", today)]
     urls += [(f"/case-studies/{c['slug']}", c["date"]) for c in all_cs]
+    urls += [(f"/{p['path']}", today) for p in pages]
     urls += [("/contact", today), ("/privacy", today), ("/terms", today)]
     body = "".join(f"  <url>\n    <loc>{SITE}{u}</loc>\n    <lastmod>{d}</lastmod>\n  </url>\n" for u, d in urls)
     (ROOT / "sitemap.xml").write_text(
@@ -321,14 +434,15 @@ def refresh_sitemap(all_cs):
         '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + body + "</urlset>\n")
 
 
-def refresh_llms(all_cs):
+def refresh_llms(all_cs, pages=()):
     lines = ["# Urban Core AI Consulting", "",
              "> Practical AI and CRM implementation for AEC and commercial real estate teams. "
              "Improve business development, relationship tracking and everyday operations. "
              "Offices in Denver, CO and Vancouver, BC.", "",
              "## Pages", "",
-             f"- [Home]({SITE}/)", f"- [Case Studies]({SITE}/case-studies)", f"- [Contact]({SITE}/contact)", "",
-             "## Case Studies", ""]
+             f"- [Home]({SITE}/)", f"- [Case Studies]({SITE}/case-studies)", f"- [Contact]({SITE}/contact)"]
+    lines += [f"- [{p['crumb']}]({SITE}/{p['path']}): {p['meta_description']}" for p in pages]
+    lines += ["", "## Case Studies", ""]
     lines += [f"- [{c['title']}]({SITE}/case-studies/{c['slug']}): {c['key_result']}" for c in all_cs]
     lines += ["", "## Policies", "", f"- [Privacy Policy]({SITE}/privacy)", f"- [Terms & Conditions]({SITE}/terms)", ""]
     (ROOT / "llms.txt").write_text("\n".join(lines))
@@ -343,9 +457,15 @@ def main():
     for cs in all_cs:
         (OUT / f"{cs['slug']}.html").write_text(build_article(cs, all_cs, css))
     (OUT / "index.html").write_text(build_hub(all_cs, css))
-    refresh_sitemap(all_cs)
-    refresh_llms(all_cs)
-    print(f"Built {len(all_cs)} case studies + hub")
+    pages = [parse_page(p) for p in sorted(PAGES_SRC.glob("*.md"))] if PAGES_SRC.exists() else []
+    pages.sort(key=lambda p: int(p.get("order", 99)))
+    for pg in pages:
+        out = ROOT / f"{pg['path']}.html"
+        out.parent.mkdir(parents=True, exist_ok=True)
+        out.write_text(build_page(pg, all_cs, css))
+    refresh_sitemap(all_cs, pages)
+    refresh_llms(all_cs, pages)
+    print(f"Built {len(all_cs)} case studies + hub, {len(pages)} pages")
 
 
 if __name__ == "__main__":

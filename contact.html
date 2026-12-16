@@ -417,6 +417,11 @@
     @media (max-width: 768px) { .contact-card iframe { height: 900px; } }
     .contact-alt { margin-top: 28px; font-size: 0.9rem; color: var(--text-secondary); }
     .contact-alt a { color: var(--text); }
+      .site-links { display: grid; grid-template-columns: repeat(4, 1fr); gap: 32px; padding: 56px 60px 40px; border-top: 1px solid var(--border); background: #fff; }
+    .site-links h4 { font-size: 0.7rem; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: var(--taupe-dark); margin-bottom: 14px; }
+    .site-links a { display: block; font-size: 0.88rem; color: var(--text-secondary); text-decoration: none; padding: 4px 0; }
+    .site-links a:hover { color: var(--text); }
+    @media (max-width: 768px) { .site-links { grid-template-columns: 1fr 1fr; padding: 40px 24px 24px; } }
   </style>
 </head>
 <body>
@@ -448,6 +453,12 @@
     <p class="contact-alt">Prefer email? Write to the Urban Core team at <a href="mailto:hello@urbancoreai.com">hello@urbancoreai.com</a>.</p>
   </main>
 
+  <div class="site-links">
+    <div><h4>Services</h4><a href="/services/crm-implementation">CRM Implementation</a><a href="/services/ai-agents">AI Agents &amp; Automation</a><a href="/services/ai-strategy">AI Strategy &amp; Readiness</a></div>
+    <div><h4>Industries</h4><a href="/industries/architecture">Architecture</a><a href="/industries/engineering">Engineering</a><a href="/industries/construction">Construction</a><a href="/industries/commercial-real-estate">Commercial Real Estate</a></div>
+    <div><h4>Company</h4><a href="/about">About</a><a href="/case-studies">Case Studies</a><a href="/contact">Contact</a></div>
+    <div><h4>Locations</h4><a href="/ai-consultant-denver">Denver, CO</a><a href="/ai-consultant-vancouver">Vancouver, BC</a></div>
+  </div>
   <footer>
     <span>© 2026 Urban Core AI Consulting · Denver, CO &amp; Vancouver, BC</span>
     <span>

@@ -27,7 +27,7 @@ Around that sat the ordinary friction of a small shop. Follow-up commitments liv
 
 **We verified before migrating, not after.** Most migrations skip this. Every property was matched against county assessor records, resolving the large majority on an exact match and the remainder through address-point and parcel-ID fallbacks. Where the legacy CRM's owner disagreed with the assessor, we flagged the record instead of importing a confident-looking error. Contact data was scored separately, with phone numbers validated and email addresses run through deliverability checking, and duplicates were merged on shared phone and email rather than on name.
 
-**We moved the institutional memory, not just the records.** More than 17,000 properties, roughly 18,000 contacts, more than 800 transactions and nearly 50,000 notes came across, with owner relationships rebuilt as real links instead of text fields. Those notes mattered most. Twenty years of context about who owns what, and who said no a decade ago, and why.
+**We moved the institutional memory, not just the records.** More than 17,000 properties, close to 19,000 contacts and more than 800 transactions came across, along with just under 50,000 of the 53,000 notes extracted from the old system, and owner relationships rebuilt as real links instead of text fields. Those notes mattered most. Twenty years of context about who owns what, and who said no a decade ago, and why.
 
 **We reconciled the email list before sending anything.** Cross-referencing the marketing platform against the new CRM surfaced several hundred contacts who could have been emailed in error. They were suppressed before the first campaign went out.
 

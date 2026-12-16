@@ -7,6 +7,16 @@
 - [Home](https://www.urbancoreai.com/)
 - [Case Studies](https://www.urbancoreai.com/case-studies)
 - [Contact](https://www.urbancoreai.com/contact)
+- [CRM Implementation](https://www.urbancoreai.com/services/crm-implementation): CRM implementation for architecture, engineering, construction and commercial real estate firms: data migration and verification, custom data models and BD automation.
+- [AI Agents & Automation](https://www.urbancoreai.com/services/ai-agents): AI agents and automation for AEC and commercial real estate firms: RFQ intake, follow-up, data enrichment, document recovery and phone coverage, built into your existing tools.
+- [AI Strategy & Readiness](https://www.urbancoreai.com/services/ai-strategy): An AI readiness assessment for architecture, engineering, construction and commercial real estate firms: workflow review, data review and a prioritized implementation plan.
+- [Architecture](https://www.urbancoreai.com/industries/architecture): AI and CRM consulting for architecture firms: one pipeline for pursuits, proposal follow-up automation, contact migration, and CRM integration alongside Deltek Ajera.
+- [Engineering](https://www.urbancoreai.com/industries/engineering): AI and CRM consulting for engineering firms: pursuit pipelines, client relationship tracking, RFQ intake, marketing automation and website platforms your team can update.
+- [Construction](https://www.urbancoreai.com/industries/construction): AI and CRM consulting for general contractors and construction firms: bid follow-up automation, relationship tracking, proposal-to-payment workflows and data reporting.
+- [Commercial Real Estate](https://www.urbancoreai.com/industries/commercial-real-estate): AI and CRM consulting for CRE brokerages and investment firms: CRM migration, ownership verification against county records, BD automation, prospecting and deal document recovery.
+- [About](https://www.urbancoreai.com/about): Urban Core AI Consulting was founded by Stephanie Cohen, former Director of Business Development at KTGY and CEO of Mod Box Builders, with offices in Denver and Vancouver.
+- [Denver, CO](https://www.urbancoreai.com/ai-consultant-denver): Denver-based AI and CRM consulting for Colorado architecture, engineering, construction and commercial real estate firms. CRM implementation, AI agents and AI strategy.
+- [Vancouver, BC](https://www.urbancoreai.com/ai-consultant-vancouver): Vancouver-based AI and CRM consulting for British Columbia architecture, engineering, construction and commercial real estate firms. CRM implementation, AI agents and strategy.
 
 ## Case Studies
 
@@ -16,7 +26,7 @@
 - [How a Commercial Real Estate Brokerage Got Thousands of Deal Documents Out of One Broker's Inbox](https://www.urbancoreai.com/case-studies/cre-brokerage-email-deal-document-recovery): More than 6,400 deal documents recovered from about 450 deal folders, each linked back to the emails it came from
 - [How a Capital-Raising Firm Turned Years of Scattered Investor Contacts Into One System in Three Weeks](https://www.urbancoreai.com/case-studies/cre-capital-raising-copper-crm): From roughly 120 usable records to 1,150+ contacts and 575 companies in one searchable system
 - [How a Structural Engineering Firm Stopped Needing a Developer to Change a Sentence](https://www.urbancoreai.com/case-studies/structural-engineering-website-migration): The marketing lead now updates the site unaided
-- [How a Family-Run Vehicle Service Business Stopped Advertising Work It Couldn't Take](https://www.urbancoreai.com/case-studies/vehicle-service-web-platform-subscription-billing): One pricing engine behind every quote and every invoice, so an underpriced plan fails the build instead of quietly costing the shop money
+- [How a Family-Run Vehicle Service Business Got an Operating System, Not Just a Website](https://www.urbancoreai.com/case-studies/vehicle-service-web-platform-subscription-billing): Intake, scheduling, billing, service history and reminders all run from one system the shop owns
 
 ## Policies
 

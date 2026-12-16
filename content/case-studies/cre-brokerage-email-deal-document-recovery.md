@@ -11,7 +11,7 @@ meta_description: How a CRE brokerage recovered 6,400+ deal documents from one b
 A senior broker's deal files lived only in his email. In about three weeks, without changing how he works, more than 6,400 of them were filed by property in a shared drive.
 ## At a Glance
 - Industry: Commercial real estate brokerage
-- Firm profile: 25–50 people, Mountain West
+- Firm profile: Fewer than ten brokers, Mountain West
 - Engagement: Document recovery from archived email
 - Timeline: About three weeks, pilot to near-complete run
 - Platforms: Microsoft 365 (Exchange Online), Python, Claude, Google Drive

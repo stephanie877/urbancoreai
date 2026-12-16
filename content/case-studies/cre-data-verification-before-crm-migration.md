@@ -5,13 +5,13 @@ sector: cre
 order: 1
 date: 2026-12-15
 meta_title: CRE CRM Data Verification Before Migration | Case Study
-meta_description: A CRE brokerage checked 24,000 property ownership records against county data before a CRM migration and found 78% disagreed. How we verified it in 3–4 weeks.
+meta_description: A CRE brokerage checked 18,000 property ownership records against county data before a CRM migration and found 78% disagreed. How we verified it in 3–4 weeks.
 ---
 # How a CRE Brokerage Avoided Migrating 20 Years of Bad Data
 A commercial real estate firm was ready to move to a new CRM. We checked their ownership records against public sources first, and found that 78% of them disagreed with the county.
 ## At a Glance
 - Industry: Commercial real estate, brokerage and investment sales
-- Firm profile: 20–50 employees, Mountain West
+- Firm profile: Fewer than ten brokers, Mountain West
 - Engagement: Data verification and cleanup, run as phase one of a CRM migration
 - Timeline: 3–4 weeks
 - Platforms: GoHighLevel, county assessor GIS data, ZeroBounce, Twilio Lookup, Python
@@ -27,9 +27,9 @@ By then a move to a new CRM was already planned, and the default approach, as it
 ## What We Did
 **We treated the data as its own phase.** Before any CRM configuration started, verification was scoped as phase one with its own deliverables. The reasoning was simple. A migration copies whatever you hand it, and a new system full of records nobody trusts is worse than an old one, because now the bad data has a fresh coat of paint on it.
 
-**Getting the notes out took a custom parser.** Their export turned out to be an obsolete XML spreadsheet format that standard tools cannot open, which is part of why the client had never managed to extract it. Once parsed, more than 53,000 individual notes came out, each one still attached to its contact. All of them survived the migration.
+**Getting the notes out took a custom parser.** Their export turned out to be an obsolete XML spreadsheet format that standard tools cannot open, which is part of why the client had never managed to extract it. Once parsed, more than 53,000 individual notes came out, each one still attached to its contact. Just under 50,000 carried that link into the new system. The rest pointed at contacts that no longer existed after deduplication, and were kept in a separate file rather than discarded.
 
-**Ownership was verified against public records, not the CRM.** Roughly 24,000 properties were checked against county assessor and parcel data, free public sources with no subscription data provider involved. Verification ran as a four-stage pipeline: exact address matching, then looser matching, then matching through the official state address registry for properties whose legal address differs from the street address everyone actually uses, and finally a pass on county parcel numbers that also expanded broker-style address ranges. Every stage recovered properties the one before it had missed.
+**Ownership was verified against public records, not the CRM.** Roughly 18,000 properties were checked against county assessor and parcel data, free public sources with no subscription data provider involved. Verification ran as a four-stage pipeline: exact address matching, then looser matching, then matching through the official state address registry for properties whose legal address differs from the street address everyone actually uses, and finally a pass on county parcel numbers that also expanded broker-style address ranges. Every stage recovered properties the one before it had missed.
 
 **Emails and phones were graded, not assumed.** Each email address in the database went through deliverability testing. Phone numbers attached to a live contact or verified owner were classified by line type, which matters more than it sounds: texting a landline fails silently, and a large share of business numbers are VoIP lines that may not accept SMS at all.
 
@@ -39,7 +39,7 @@ Ownership was the headline. Among properties where both the CRM and the county h
 
 - Roughly 18,000 properties now carry a verified owner of record, along with mailing address, parcel number, assessed value and sale history
 - Close to 8,000 of those owners were information the CRM had never held at all
-- More than 53,000 notes came out of a system that could not export them, each still attached to its contact
+- More than 53,000 notes came out of a system that could not export them, with just under 50,000 landing in the new CRM still attached to their contact
 - Dead mailboxes stopped receiving campaigns, because every address was graded for deliverability first
 - Phone numbers now sort by line type, separating what can receive a text from what cannot
 - About a quarter of the property records carry addresses that no longer exist in any official record, mostly buildings lost to redevelopment, which is useful market intelligence in itself
