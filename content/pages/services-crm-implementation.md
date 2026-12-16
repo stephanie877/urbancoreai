@@ -11,6 +11,9 @@ meta_title: GoHighLevel CRM Implementation for AEC & CRE Firms | Urban Core AI
 meta_description: CRM implementation for architecture, engineering, construction and commercial real estate firms: data migration and verification, custom data models and BD automation.
 related: architecture-firm-gohighlevel-crm, cre-brokerage-gohighlevel-crm-migration, cre-data-verification-before-crm-migration
 related_heading: CRM work we've delivered
+price: 9500
+price_unit: 
+price_label: CRM implementation
 ---
 ## Why AEC and CRE firms struggle with CRM
 
@@ -43,6 +46,14 @@ The right platform depends on your team, your budget and the systems you already
 1. **Document and train.** Your team gets written workflows, clear ownership and hands-on training.
 
 Typical implementations run from three weeks to two months, depending on how much data is involved and how quickly access and list cleanup can happen on your side.
+
+## How we price
+
+- **CRM implementation from $9,500.** A fixed fee for the build, including pipeline design, data model, migration and the agreed automations, with revision rounds defined up front.
+- **Data verification and migration from $7,500.** For firms whose existing data needs cleanup, deduplication or verification against public records before it moves, scoped as its own phase.
+- **A monthly subscription** for the running system, quoted as one number once we know how many people on your team need access.
+
+Every engagement is fixed in scope and price before work starts. We don't bill by the hour.
 
 ## Frequently Asked Questions
 

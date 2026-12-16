@@ -11,6 +11,9 @@ meta_title: AI Strategy & Readiness Assessment for AEC and CRE Firms | Urban Cor
 meta_description: An AI readiness assessment for architecture, engineering, construction and commercial real estate firms: workflow review, data review and a prioritized implementation plan.
 related: cre, aec
 related_heading: Where an assessment can lead
+price: 7500
+price_unit: 
+price_label: AI Readiness Assessment
 ---
 ## Start with the work, not the tool
 
@@ -39,6 +42,12 @@ Your total score places your firm in one of four bands, from Foundational to Adv
 ## What you get
 
 A written report with your scored readiness profile, three to five recommended workflows ranked by value and effort, the prerequisites for each, and a 90-day plan, plus a working session with your leadership team to walk through it. The plan identifies quick wins you can do now, the projects worth funding this year, and the ones to leave alone for now.
+
+## How we price
+
+The AI Readiness Assessment is a **fixed fee of $7,500** for firms of up to about 50 people. Larger firms, or assessments covering several offices, are quoted after a short scoping call.
+
+If you go on to work with us, the full fee is **credited toward any implementation booked within 60 days** of your readout. There's no hourly billing and no open-ended discovery phase.
 
 ## Who it's for
 

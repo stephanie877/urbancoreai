@@ -340,7 +340,7 @@ PAGES_SRC = ROOT / "content" / "pages"
 def parse_page(path):
     text = path.read_text()
     fm_raw, body = re.match(r"---\n(.*?)\n---\n(.*)", text, re.S).groups()
-    fm = dict(line.split(": ", 1) for line in fm_raw.strip().splitlines())
+    fm = dict((line.split(": ", 1) + [""])[:2] for line in fm_raw.strip().splitlines())
     faqs = []
     m = re.search(r"\n## Frequently Asked Questions\n(.*)$", body, re.S)
     if m:
@@ -364,6 +364,15 @@ def build_page(pg, all_cs, css):
                       "description": pg["meta_description"], "url": url, "provider": org_ref(),
                       "areaServed": [{"@type": "Country", "name": "United States"}, {"@type": "Country", "name": "Canada"}],
                       "audience": {"@type": "BusinessAudience", "name": pg.get("audience", "AEC and commercial real estate firms")}})
+        if pg.get("price"):
+            spec = {"@type": "UnitPriceSpecification" if pg.get("price_unit") else "PriceSpecification",
+                    "price": pg["price"], "priceCurrency": "USD"}
+            if pg.get("price_unit"):
+                spec["unitCode"] = pg["price_unit"]
+            if pg["path"] != "services/ai-strategy":
+                spec["minPrice"] = pg["price"]
+            graph[-1]["offers"] = {"@type": "Offer", "name": pg.get("price_label", pg["service_name"]),
+                                   "priceSpecification": spec, "url": url}
     elif kind == "AboutPage":
         graph.append({"@type": "AboutPage", "name": pg["meta_title"], "url": url,
                       "mainEntity": {"@id": f"{SITE}/#founder"}, "about": org_ref()})

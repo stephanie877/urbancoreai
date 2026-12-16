@@ -11,6 +11,9 @@ meta_title: AI Agents & Workflow Automation for AEC and CRE Firms | Urban Core A
 meta_description: AI agents and automation for AEC and commercial real estate firms: RFQ intake, follow-up, data enrichment, document recovery and phone coverage, built into your existing tools.
 related: cre-brokerage-email-deal-document-recovery, cre-capital-raising-copper-crm, vehicle-service-web-platform-subscription-billing
 related_heading: Automation work we've delivered
+price: 1500
+price_unit: MON
+price_label: AI agent program
 ---
 ## Useful AI is mostly about workflow
 
@@ -36,6 +39,12 @@ We also build agents to be **measurable and reversible**. Each one logs what it 
 ## Tools we use
 
 We build on **n8n**, **GoHighLevel**, **Microsoft 365** and **Google Workspace**, with models such as **Claude** for reading, sorting and drafting, and voice platforms such as **Retell AI** for phone agents. We choose the tools to fit your stack rather than adding new software for your team to learn.
+
+## How we price
+
+AI agent programs start at **$1,500 per month**. That covers building, running and improving the agents, with the scope of each one agreed in writing before it goes live. Larger programs with several agents or integrations are quoted after a short scoping call.
+
+Firms that haven't worked with us before often start with an [AI Readiness Assessment](/services/ai-strategy), and its fee is credited toward the first build.
 
 ## Frequently Asked Questions
 
