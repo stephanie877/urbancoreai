@@ -7,13 +7,13 @@ label: About Urban Core AI Consulting
 h1: Built by someone who has <em>done the business development work.</em>
 dek: Urban Core AI Consulting helps architecture, engineering, construction and commercial real estate firms use AI and CRM in the work that wins projects and keeps them running. It was founded by Stephanie Cohen, who led business development in the industry before she built systems for it.
 meta_title: About Urban Core AI Consulting and Founder Stephanie Cohen
-meta_description: Urban Core AI Consulting was founded by Stephanie Cohen, former Director of Business Development at KTGY and CEO of Mod Box Builders, with offices in Denver and Vancouver.
+meta_description: Urban Core AI Consulting was founded by Stephanie Cohen, a business development leader from national architecture firms and general contractors, with offices in Denver and Vancouver.
 related: cre, aec
 related_heading: Recent work
 ---
 ## Stephanie Cohen, Founder
 
-Before founding Urban Core AI Consulting, Stephanie was **Director of Business Development at KTGY**, a national architecture firm, and **CEO of Mod Box Builders**. She also worked with JHP. She has run the pursuits, relationships, proposals and handoffs that AEC and commercial real estate firms depend on, and she knows how much of that work lives in spreadsheets and inboxes.
+Before founding Urban Core AI Consulting, Stephanie built her career in business development at national architecture firms and national general contractors, including as **Director of Business Development at KTGY**, and served as **CEO of Mod Box Builders**. She has run the pursuits, relationships, proposals and handoffs that AEC and commercial real estate firms depend on, and she knows how much of that work lives in spreadsheets and inboxes.
 
 She started Urban Core AI Consulting in 2026 to bring practical AI and well-built CRM systems to that work. Her implementation experience spans **GoHighLevel, HubSpot, Pipedrive and Copper**, along with automation platforms such as **n8n** and **Make**, AI models such as **Claude**, and CRE tools such as **Terrakotta**.
 

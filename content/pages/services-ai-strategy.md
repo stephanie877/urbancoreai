@@ -23,12 +23,22 @@ Our assessment answers that. It is a short, fixed-scope engagement that ends wit
 - **Workflow review.** We interview the people who do the work, from business development and marketing through project delivery and operations, and map where time goes and where opportunities slip.
 - **Data review.** We look at the condition of your contact, pursuit and project data, because AI applied to bad records only makes mistakes faster.
 - **Systems review.** We take stock of your CRM, accounting, email and file systems, and how they connect, or don't.
-- **Readiness scoring.** We score your firm across a consistent set of dimensions so you can see where you are strong, where the gaps are, and how you compare over time.
+- **Readiness scoring.** We score your firm from 1 to 5 on five dimensions, using the same rubric for every client, so you can see where you are strong, where the gaps are, and how you improve over time.
 - **A prioritized plan.** You get a short list of recommended workflows, ranked by value and effort, with the data and process work each one depends on.
+
+## The five readiness dimensions
+
+1. **Strategy & Leadership.** Has leadership defined what AI should accomplish, named an owner, and committed time and budget?
+1. **Data Foundation.** Are your contact, pursuit, project and property records complete, accurate, owned and in one place?
+1. **Systems & Integration.** Can your CRM, accounting, email, file and project systems share data, or does someone re-key it?
+1. **Workflow & Process.** Are lead intake, go/no-go, proposals, follow-up and handoffs defined, repeatable and owned?
+1. **People, Adoption & Governance.** Are your people ready to use AI, and are there clear rules for which tools are approved, what data can be used and who reviews AI output?
+
+Your total score places your firm in one of four bands, from Foundational to Advanced, and each band points to a different first move. Any dimension that scores at the bottom of the scale is flagged as a blocker to fix first.
 
 ## What you get
 
-A written report and a working session with your leadership team to walk through it. The plan identifies quick wins you can do now, the projects worth funding this year, and the ones to leave alone for now.
+A written report with your scored readiness profile, three to five recommended workflows ranked by value and effort, the prerequisites for each, and a 90-day plan, plus a working session with your leadership team to walk through it. The plan identifies quick wins you can do now, the projects worth funding this year, and the ones to leave alone for now.
 
 ## Who it's for
 
@@ -40,7 +50,7 @@ Owners, principals and business development leaders at architecture, engineering
 No. The assessment is a standalone engagement and the plan is yours. Many firms do ask us to build the first workflow, but the recommendations are written to be useful either way.
 
 ### How long does an assessment take?
-A few weeks, depending on how many people we interview and how quickly we can get access to your systems.
+Two to three weeks. Your team's time commitment is a one-hour kickoff, four to eight 45-minute interviews, read-only access to a few systems, and a 90-minute readout.
 
 ### What if our data isn't in good shape?
 That's common, and it's one of the most useful things the assessment surfaces. Cleaning and verifying data is often the highest-value first step, and it makes every later AI project more reliable.
