@@ -127,6 +127,11 @@
   }
   </script>
 
+  <link rel="preload" href="/fonts/inter-var.woff2" as="font" type="font/woff2" crossorigin />
+  <style>
+    @font-face { font-family: 'Inter'; font-style: normal; font-weight: 100 900; font-display: swap; src: url('/fonts/inter-var.woff2') format('woff2'); }
+    @font-face { font-family: 'Inter'; font-style: italic; font-weight: 100 900; font-display: swap; src: url('/fonts/inter-var-italic.woff2') format('woff2'); }
+  </style>
   <style>
     * { margin: 0; padding: 0; box-sizing: border-box; }
 
@@ -405,7 +410,7 @@
     .approach-item h3 { font-size: 1rem; font-weight: 700; margin-bottom: 10px; }
     .approach-item p { font-size: 0.88rem; color: var(--text-secondary); line-height: 1.7; }
 
-    .site-links { display: grid; grid-template-columns: repeat(4, 1fr); gap: 32px; padding: 56px 60px 40px; border-top: 1px solid var(--border); background: #fff; }
+    .site-links { display: grid; grid-template-columns: repeat(5, 1fr); gap: 32px; padding: 56px 60px 40px; border-top: 1px solid var(--border); background: #fff; }
     .site-links h4 { font-size: 0.7rem; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: var(--taupe-dark); margin-bottom: 14px; }
     .site-links a { display: block; font-size: 0.88rem; color: var(--text-secondary); text-decoration: none; padding: 4px 0; }
     .site-links a:hover { color: var(--text); }
@@ -707,7 +712,8 @@
   <div class="site-links">
     <div><h4>Services</h4><a href="/services/ai-strategy">AI Strategy &amp; Readiness</a><a href="/services/ai-agents">AI Agents &amp; Automation</a><a href="/services/crm-implementation">CRM Implementation</a></div>
     <div><h4>Industries</h4><a href="/industries/architecture">Architecture</a><a href="/industries/engineering">Engineering</a><a href="/industries/construction">Construction</a><a href="/industries/commercial-real-estate">Commercial Real Estate</a></div>
-    <div><h4>Company</h4><a href="/about">About</a><a href="/case-studies">Case Studies</a><a href="/ai-readiness-scorer">Free AI Readiness Scorer</a><a href="/contact">Contact</a></div>
+    <div><h4>Resources</h4><a href="/use-cases">Use Cases</a><a href="/guides">Guides</a><a href="/workshops">Workshops</a><a href="/ai-readiness-scorer">Free AI Readiness Scorer</a></div>
+    <div><h4>Company</h4><a href="/about">About</a><a href="/case-studies">Case Studies</a><a href="/contact">Contact</a></div>
     <div><h4>Locations</h4><a href="/ai-consultant-denver">Denver, CO</a><a href="/ai-consultant-vancouver">Vancouver, BC</a></div>
   </div>
   <footer>

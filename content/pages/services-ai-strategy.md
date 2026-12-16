@@ -51,6 +51,8 @@ The AI Readiness Assessment is a **fixed fee of $7,500** for firms of up to abou
 
 If you go on to work with us, the full fee is **credited toward any implementation booked within 60 days** of your readout. There's no hourly billing and no open-ended discovery phase.
 
+Wondering how our pricing compares? See [how much AI consulting costs](/guides/ai-consulting-cost).
+
 ## Who it's for
 
 Owners, principals and business development leaders at architecture, engineering, construction and commercial real estate firms who want a grounded view of AI before committing budget, and who would rather fix the right problem than buy another tool.

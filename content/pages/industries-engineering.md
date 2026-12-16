@@ -19,7 +19,7 @@ That creates familiar problems. Client history is split between project managers
 ## How we help engineering firms
 
 - **Client and pursuit tracking.** A CRM pipeline that mirrors how your firm pursues work, from lead through RFQ, shortlist, interview and award, linked to the contacts and agencies involved.
-- **RFQ and RFP intake.** AI-assisted intake that reads solicitations, extracts scope, deadlines and requirements, and prepares a record for go/no-go review.
+- **[RFQ and RFP intake](/use-cases/rfq-intake-automation).** AI-assisted intake that reads solicitations, extracts scope, deadlines and requirements, and prepares a record for go/no-go review.
 - **Follow-up that doesn't depend on memory.** Scheduled tasks after submittals and interviews, and alerts when key client relationships go quiet.
 - **Marketing support.** Contact segmentation by market sector, campaigns from the same records, and help keeping project and staff content current.
 - **Websites your marketing team can run.** Migration from hard-to-edit custom builds to platforms your own staff can update, with careful handling of email and DNS so nothing breaks during the move.
@@ -35,7 +35,7 @@ A Mountain West structural engineering firm moved off a custom WordPress build t
 If business development depends on a few people's memories and inboxes, yes. A focused setup with one pipeline, clean contacts and a handful of follow-up automations is often enough, and it protects the firm if a key person leaves.
 
 ### Can AI help with proposals and SOQs?
-AI is useful for reading solicitations, organizing requirements and drafting from your own past content. We set it up so your team reviews and owns every submittal.
+Yes. See [AI proposal automation](/use-cases/ai-proposal-automation). AI is useful for reading solicitations, organizing requirements and drafting from your own past content. We set it up so your team reviews and owns every submittal.
 
 ### Will moving our website put our email at risk?
 It can, if the person doing it hands over the whole domain. We inventory every DNS record first and keep mail records out of every change. On our last engineering migration there wasn't a single bounced message.

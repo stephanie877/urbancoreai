@@ -36,6 +36,8 @@ We treat CRM as a data and process problem first, and a software problem second.
 
 Most of our implementations run on **GoHighLevel**, a flexible automation and communication platform that we configure with industry-specific data models. We also work in **HubSpot, Pipedrive and Copper**, and connect CRMs to the systems around them using **n8n** or **Make**, including project accounting systems such as **Deltek Ajera** and CRE prospecting tools such as **Terrakotta**.
 
+Comparing platforms? See [GoHighLevel vs. HubSpot for AEC firms](/guides/gohighlevel-vs-hubspot-aec) and [Unanet CRM alternatives](/guides/unanet-crm-alternatives).
+
 The right platform depends on your team, your budget and the systems you already run. We'll tell you if the one you have is fine.
 
 ## How an engagement runs

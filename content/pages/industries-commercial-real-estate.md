@@ -21,9 +21,9 @@ Over time the data drifts. Buildings trade, entities restructure, and the CRM ne
 - **CRM migration with verification first.** We extract everything from your legacy CRM, including notes that won't export cleanly, and check ownership against county assessor and parcel records before anything is imported. Records that disagree are flagged rather than imported as fact.
 - **A CRE data model.** Properties, deals, tours and requirements as real objects with owner, tenant, broker and buyer relationships, so a broker sees a building, its owner and every conversation about it on one screen.
 - **Broker workflow automation.** Follow-up intervals that schedule themselves, Do Not Pursue that suppresses calls across every property an owner holds, listing-stage updates, and listing-portal leads parsed into the CRM.
-- **Prospecting and enrichment.** Contact enrichment, email deliverability and phone line-type checks, and integration with CRE prospecting tools such as Terrakotta.
+- **[Prospecting and enrichment](/use-cases/cre-prospecting-automation).** Contact enrichment, email deliverability and phone line-type checks, and integration with CRE prospecting tools such as Terrakotta.
 - **Investor and capital-raising CRMs.** Relationship databases for capital raisers, built by mining years of sent email and enriching every contact.
-- **Deal document recovery.** Getting deal files out of a principal's inbox and into firm-owned storage, filed by property and linked to the emails they came from.
+- **[Deal document recovery](/use-cases/deal-document-recovery).** Getting deal files out of a principal's inbox and into firm-owned storage, filed by property and linked to the emails they came from.
 
 ## What results look like
 

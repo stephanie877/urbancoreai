@@ -30,6 +30,8 @@ We build agents and automations that take on those steps inside the systems your
 - **Email mining.** Turning years of sent mail into a CRM of real relationships, so a firm's network doesn't depend on any one person's inbox.
 - **Phone coverage.** Voice agents that answer calls, capture requests in English or Spanish and send them to the right person for approval.
 
+See all [use cases](/use-cases) for detail on each workflow.
+
 ## How we keep people in charge
 
 Every agent we build starts in **draft-only mode**: it prepares the work, and a principal reviews and approves before anything is sent or booked. As trust builds, some steps can run on their own. Steps that commit your firm to something, such as pricing, scheduling or client-facing messages, keep a human approval gate by design.

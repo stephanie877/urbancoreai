@@ -36,7 +36,8 @@ SECTORS = [
 def base_css():
     """Reuse the homepage stylesheet so every page matches the site."""
     src = (ROOT / "index.html").read_text()
-    return re.search(r"<style>(.*?)</style>", src, re.S).group(1)
+    blocks = re.findall(r"<style>(.*?)</style>", src, re.S)
+    return "".join(blocks)
 
 
 ARTICLE_CSS = """
@@ -61,10 +62,14 @@ ARTICLE_CSS = """
     .cs-body li { margin-bottom: 10px; padding-left: 4px; }
     .cs-body strong { color: var(--text); }
     .related { background: var(--warm-white); }
-    .site-links { display: grid; grid-template-columns: repeat(4, 1fr); gap: 32px; padding: 56px 60px 40px; border-top: 1px solid var(--border); background: #fff; }
+    .site-links { display: grid; grid-template-columns: repeat(5, 1fr); gap: 32px; padding: 56px 60px 40px; border-top: 1px solid var(--border); background: #fff; }
     .site-links h4 { font-size: 0.7rem; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: var(--taupe-dark); margin-bottom: 14px; }
     .site-links a { display: block; font-size: 0.88rem; color: var(--text-secondary); text-decoration: none; padding: 4px 0; }
     .site-links a:hover { color: var(--text); }
+    .cs-body table { width: 100%; border-collapse: collapse; margin: 8px 0 28px; font-size: 0.92rem; display: block; overflow-x: auto; }
+    .cs-body th, .cs-body td { text-align: left; vertical-align: top; padding: 10px 12px; border-bottom: 1px solid var(--border); line-height: 1.55; }
+    .cs-body th { font-size: 0.72rem; letter-spacing: 1.5px; text-transform: uppercase; color: var(--taupe-dark); background: var(--warm-white); }
+    .cs-body em { font-style: italic; color: var(--text-secondary); }
     .faq { border-top: 1px solid var(--border); margin-top: 8px; }
     .faq details { border-bottom: 1px solid var(--border); padding: 18px 0; }
     .faq summary { cursor: pointer; font-weight: 600; font-size: 1.02rem; list-style: none; display: flex; justify-content: space-between; gap: 16px; }
@@ -117,7 +122,8 @@ CTA = """  <div class="cta-section">
 SITE_LINKS = """  <div class="site-links">
     <div><h4>Services</h4><a href="/services/ai-strategy">AI Strategy &amp; Readiness</a><a href="/services/ai-agents">AI Agents &amp; Automation</a><a href="/services/crm-implementation">CRM Implementation</a></div>
     <div><h4>Industries</h4><a href="/industries/architecture">Architecture</a><a href="/industries/engineering">Engineering</a><a href="/industries/construction">Construction</a><a href="/industries/commercial-real-estate">Commercial Real Estate</a></div>
-    <div><h4>Company</h4><a href="/about">About</a><a href="/case-studies">Case Studies</a><a href="/ai-readiness-scorer">Free AI Readiness Scorer</a><a href="/contact">Contact</a></div>
+    <div><h4>Resources</h4><a href="/use-cases">Use Cases</a><a href="/guides">Guides</a><a href="/workshops">Workshops</a><a href="/ai-readiness-scorer">Free AI Readiness Scorer</a></div>
+    <div><h4>Company</h4><a href="/about">About</a><a href="/case-studies">Case Studies</a><a href="/contact">Contact</a></div>
     <div><h4>Locations</h4><a href="/ai-consultant-denver">Denver, CO</a><a href="/ai-consultant-vancouver">Vancouver, BC</a></div>
   </div>
 """
@@ -188,6 +194,7 @@ def head(title, description, url, schema, css):
   <script type="application/ld+json">
 {json.dumps(schema, indent=2)}
   </script>
+  <link rel="preload" href="/fonts/inter-var.woff2" as="font" type="font/woff2" crossorigin />
   <style>{css}{ARTICLE_CSS}  </style>
 </head>
 <body>
@@ -212,7 +219,7 @@ def parse(path):
     # Blank line before lists and headings so Markdown parses them.
     rest = re.sub(r"\n(## )", r"\n\n\1", rest)
     rest = re.sub(r"([^\n])\n(- |1\. )", r"\1\n\n\2", rest)
-    body_html = markdown.markdown(rest, extensions=["sane_lists"])
+    body_html = markdown.markdown(rest, extensions=["sane_lists", "tables"])
     return dict(fm, title=title, dek=dek, glance=glance, body=body_html,
                 key_result=dict(glance).get("Key result", ""))
 
@@ -348,7 +355,7 @@ def parse_page(path):
             faqs.append((q.strip(), a.strip()))
         body = body[: m.start()]
     body = re.sub(r"([^\n])\n(- |1\. )", r"\1\n\n\2", body)
-    fm["body"] = markdown.markdown(body, extensions=["sane_lists"])
+    fm["body"] = markdown.markdown(body, extensions=["sane_lists", "tables"])
     fm["faqs"] = faqs
     return fm
 
@@ -373,6 +380,12 @@ def build_page(pg, all_cs, css):
                 spec["minPrice"] = pg["price"]
             graph[-1]["offers"] = {"@type": "Offer", "name": pg.get("price_label", pg["service_name"]),
                                    "priceSpecification": spec, "url": url}
+    elif kind == "Article":
+        graph.append({"@type": "Article", "headline": re.sub(r"<[^>]+>", "", pg["h1"]), "description": pg["meta_description"],
+                      "datePublished": pg.get("date", "2026-12-16"), "dateModified": pg.get("date", "2026-12-16"),
+                      "url": url, "mainEntityOfPage": url, "image": f"{SITE}/social-card.png",
+                      "author": {"@type": "Person", "@id": f"{SITE}/#founder", "name": "Stephanie Cohen"},
+                      "publisher": org_ref()})
     elif kind == "AboutPage":
         graph.append({"@type": "AboutPage", "name": pg["meta_title"], "url": url,
                       "mainEntity": {"@id": f"{SITE}/#founder"}, "about": org_ref()})
@@ -406,7 +419,8 @@ def build_page(pg, all_cs, css):
     crumb_mid = ""
     if "/" in pg["path"]:
         sec = pg["path"].split("/")[0]
-        crumb_mid = f'{sec.capitalize()} / '
+        hubs = {"use-cases": "Use Cases", "guides": "Guides"}
+        crumb_mid = (f'<a href="/{sec}">{hubs[sec]}</a> / ' if sec in hubs else f'{sec.capitalize()} / ')
     return (head(pg["meta_title"], pg["meta_description"], url, schema, css) + NAV +
 f"""
   <main id="main">
@@ -489,7 +503,7 @@ def main():
     pages = [parse_page(p) for p in sorted(PAGES_SRC.glob("*.md"))] if PAGES_SRC.exists() else []
     pages.sort(key=lambda p: int(p.get("order", 99)))
     for pg in pages:
-        out = ROOT / f"{pg['path']}.html"
+        out = ROOT / (f"{pg['path']}/index.html" if pg.get("hub") == "true" else f"{pg['path']}.html")
         out.parent.mkdir(parents=True, exist_ok=True)
         out.write_text(build_page(pg, all_cs, css))
     build_scorer(css)

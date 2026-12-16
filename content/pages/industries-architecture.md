@@ -23,9 +23,9 @@ None of that is a business development skill problem. Your team knows who to cal
 - **One pipeline for pursuits.** A pipeline built around how your firm actually pursues work: go/no-go, proposal prep, submitted, shortlist, interview, won or lost, with deal values so leadership sees the pipeline on day one.
 - **Contact migration and cleanup.** Spreadsheets, legacy email tools and event lists merged into one database, with market sector, contact type and relationship tier set up as fields your marketing coordinators can segment on.
 - **Proposal follow-up automation.** A follow-up task when a proposal is submitted, a prep checklist when a pursuit enters proposal prep, and website forms that create a contact and alert the right person.
-- **RFQ and RFP intake.** AI-assisted intake that reads incoming solicitations and prepares a structured record for your go/no-go review.
+- **[RFQ and RFP intake](/use-cases/rfq-intake-automation).** AI-assisted intake that reads incoming solicitations and prepares a structured record for your go/no-go review.
 - **Marketing in the same system.** Newsletters and campaigns sent from the same contact records, with an authenticated domain and list checks before each send.
-- **Deltek Ajera alongside the CRM.** Ajera stays the system of record for active projects. When the CRM has earned daily use, we connect the two through middleware such as n8n or Make, because Ajera has no native webhooks.
+- **[Deltek Ajera alongside the CRM](/guides/deltek-ajera-crm-integration).** Ajera stays the system of record for active projects. When the CRM has earned daily use, we connect the two through middleware such as n8n or Make, because Ajera has no native webhooks.
 
 ## What results look like
 

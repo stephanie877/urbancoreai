@@ -47,7 +47,8 @@ module.exports = async (req, res) => {
 
   const token = process.env.GHL_PRIVATE_TOKEN;
   if (!token) {
-    console.error('readiness: GHL_PRIVATE_TOKEN is not set; lead not saved for', email);
+    // Log the full lead so it can be recovered from Vercel logs until the token is set.
+    console.error('readiness: GHL_PRIVATE_TOKEN is not set; lead not saved', JSON.stringify({ email, firstName: clip(b.firstName, 100), lastName: clip(b.lastName, 100), company: clip(b.company, 200), industry: b.industry, total: b.total, band: b.band, dims: b.dims, marketingConsent: b.marketingConsent === true }));
     return res.status(503).json({ ok: false, error: 'not_configured' });
   }
 

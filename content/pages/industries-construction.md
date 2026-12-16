@@ -21,7 +21,7 @@ We fix the business development leaks first, then work through preconstruction, 
 ## Business development and pursuits
 
 - **Owner, developer and architect CRM.** One record for every relationship, with the full history of bids, projects and conversations attached, so it doesn't walk out the door with one person.
-- **Bid follow-up automation.** Every submitted bid creates scheduled follow-up tasks that escalate until someone records an outcome, plus win/loss reasons you can actually report on.
+- **[Bid follow-up automation](/use-cases/bid-follow-up-automation).** Every submitted bid creates scheduled follow-up tasks that escalate until someone records an outcome, plus win/loss reasons you can actually report on.
 - **Go/no-go support.** AI-assisted summaries of incoming RFPs and invitations to bid, covering scope, schedule, bonding and insurance requirements and key dates, in a consistent format for your go/no-go meeting.
 - **Proposal and qualifications content.** A searchable library of past projects, resumes and narratives, with AI drafting first passes of proposals and SOQs from your own content for your team to edit.
 - **Market and lead research.** Monitoring of permit filings, planned projects and owner activity in your target markets, delivered as a short list for business development.
@@ -31,7 +31,7 @@ We fix the business development leaks first, then work through preconstruction, 
 - **ITB and sub-bid management.** Invitations to bid sent to the right subcontractors by trade and region, with responses, coverage and follow-ups tracked in one place.
 - **Bid-day support.** Incoming subcontractor quotes organized by trade, with inclusions and exclusions pulled out for side-by-side review. Your estimators make every leveling decision.
 - **Subcontractor prequalification.** Prequalification forms, insurance certificates and expiration dates tracked automatically, with reminders before anything lapses.
-- **Proposal-to-payment workflows.** Estimates, proposals, e-signature and invoicing connected so numbers flow through without re-keying.
+- **[Proposal-to-payment workflows](/use-cases/proposal-to-payment-automation).** Estimates, proposals, e-signature and invoicing connected so numbers flow through without re-keying.
 
 ## Project operations
 
