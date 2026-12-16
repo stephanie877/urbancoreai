@@ -117,7 +117,7 @@ CTA = """  <div class="cta-section">
 SITE_LINKS = """  <div class="site-links">
     <div><h4>Services</h4><a href="/services/ai-strategy">AI Strategy &amp; Readiness</a><a href="/services/ai-agents">AI Agents &amp; Automation</a><a href="/services/crm-implementation">CRM Implementation</a></div>
     <div><h4>Industries</h4><a href="/industries/architecture">Architecture</a><a href="/industries/engineering">Engineering</a><a href="/industries/construction">Construction</a><a href="/industries/commercial-real-estate">Commercial Real Estate</a></div>
-    <div><h4>Company</h4><a href="/about">About</a><a href="/case-studies">Case Studies</a><a href="/contact">Contact</a></div>
+    <div><h4>Company</h4><a href="/about">About</a><a href="/case-studies">Case Studies</a><a href="/ai-readiness-scorer">Free AI Readiness Scorer</a><a href="/contact">Contact</a></div>
     <div><h4>Locations</h4><a href="/ai-consultant-denver">Denver, CO</a><a href="/ai-consultant-vancouver">Vancouver, BC</a></div>
   </div>
 """
@@ -431,9 +431,29 @@ f"""
 """)
 
 
+
+def build_scorer(css):
+    src = ROOT / "content" / "scorer.html"
+    if not src.exists():
+        return False
+    url = f"{SITE}/ai-readiness-scorer"
+    title = "Free AI Readiness Scorer for AEC & CRE Firms | Urban Core AI"
+    desc = ("Score your firm's AI readiness in about five minutes across five dimensions: strategy, data, "
+            "systems, workflow and people. Free for architecture, engineering, construction and CRE firms.")
+    schema = {"@context": "https://schema.org", "@graph": [
+        {"@type": "WebPage", "name": title, "url": url, "description": desc,
+         "isPartOf": {"@id": f"{SITE}/#website"}, "about": org_ref()},
+        {"@type": "BreadcrumbList", "itemListElement": [
+            {"@type": "ListItem", "position": 1, "name": "Home", "item": f"{SITE}/"},
+            {"@type": "ListItem", "position": 2, "name": "AI Readiness Scorer", "item": url}]}]}
+    page = head(title, desc, url, schema, css) + NAV + '\n  <main id="main">\n' + src.read_text() + "\n  </main>\n\n" + FOOTER + "</body>\n</html>\n"
+    (ROOT / "ai-readiness-scorer.html").write_text(page)
+    return True
+
+
 def refresh_sitemap(all_cs, pages=()):
     today = date.today().isoformat()
-    urls = [("/", today), ("/case-studies", today)]
+    urls = [("/", today), ("/ai-readiness-scorer", today), ("/case-studies", today)]
     urls += [(f"/case-studies/{c['slug']}", c["date"]) for c in all_cs]
     urls += [(f"/{p['path']}", today) for p in pages]
     urls += [("/contact", today), ("/privacy", today), ("/terms", today)]
@@ -449,7 +469,7 @@ def refresh_llms(all_cs, pages=()):
              "Improve business development, relationship tracking and everyday operations. "
              "Offices in Denver, CO and Vancouver, BC.", "",
              "## Pages", "",
-             f"- [Home]({SITE}/)", f"- [Case Studies]({SITE}/case-studies)", f"- [Contact]({SITE}/contact)"]
+             f"- [Home]({SITE}/)", f"- [Free AI Readiness Scorer]({SITE}/ai-readiness-scorer)", f"- [Case Studies]({SITE}/case-studies)", f"- [Contact]({SITE}/contact)"]
     lines += [f"- [{p['crumb']}]({SITE}/{p['path']}): {p['meta_description']}" for p in pages]
     lines += ["", "## Case Studies", ""]
     lines += [f"- [{c['title']}]({SITE}/case-studies/{c['slug']}): {c['key_result']}" for c in all_cs]
@@ -472,6 +492,7 @@ def main():
         out = ROOT / f"{pg['path']}.html"
         out.parent.mkdir(parents=True, exist_ok=True)
         out.write_text(build_page(pg, all_cs, css))
+    build_scorer(css)
     refresh_sitemap(all_cs, pages)
     refresh_llms(all_cs, pages)
     print(f"Built {len(all_cs)} case studies + hub, {len(pages)} pages")

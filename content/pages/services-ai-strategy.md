@@ -21,6 +21,8 @@ Most firms we talk to have tried an AI tool or two. Few have a clear view of whe
 
 Our assessment answers that. It is a short, fixed-scope engagement that ends with a plan your leadership can act on, whether or not you hire us to build it.
 
+Want a quick read first? Take the free [AI Readiness Scorer](/ai-readiness-scorer). It uses the same five dimensions and takes about five minutes.
+
 ## What the assessment covers
 
 - **Workflow review.** We interview the people who do the work, from business development and marketing through project delivery and operations, and map where time goes and where opportunities slip.

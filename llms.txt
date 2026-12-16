@@ -5,6 +5,7 @@
 ## Pages
 
 - [Home](https://www.urbancoreai.com/)
+- [Free AI Readiness Scorer](https://www.urbancoreai.com/ai-readiness-scorer)
 - [Case Studies](https://www.urbancoreai.com/case-studies)
 - [Contact](https://www.urbancoreai.com/contact)
 - [CRM Implementation](https://www.urbancoreai.com/services/crm-implementation): CRM implementation for architecture, engineering, construction and commercial real estate firms: data migration and verification, custom data models and BD automation.

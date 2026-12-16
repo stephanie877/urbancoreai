@@ -1,0 +1,222 @@
+  <header class="cs-hero">
+    <div class="crumbs"><a href="/">Home</a> / AI Readiness Scorer</div>
+    <div class="hero-label">Free Assessment · About 5 minutes</div>
+    <h1>How ready is your firm <em>for AI?</em></h1>
+    <p class="cs-dek">Answer 15 questions about how your firm runs business development and operations today. You'll get a score from 5 to 25 across the five dimensions we use in every paid AI Readiness Assessment, plus the first move we'd recommend for a firm at your level.</p>
+  </header>
+
+  <div class="cs-body scorer" style="padding-top:8px;">
+    <form id="scorer" novalidate>
+      <div id="questions"></div>
+
+      <div class="sc-gate" id="gate">
+        <h2>See your results</h2>
+        <p>Tell us where to send your follow-up. Your score appears on this page as soon as you submit.</p>
+        <div class="sc-grid">
+          <label>First name<input name="firstName" required autocomplete="given-name"></label>
+          <label>Last name<input name="lastName" required autocomplete="family-name"></label>
+          <label>Work email<input name="email" type="email" required autocomplete="email"></label>
+          <label>Company<input name="company" required autocomplete="organization"></label>
+          <label>Your role<input name="role" autocomplete="organization-title" placeholder="e.g. Director of BD"></label>
+          <label>Industry
+            <select name="industry" required>
+              <option value="">Choose one</option>
+              <option>Architecture</option>
+              <option>Engineering</option>
+              <option>General Contractor</option>
+              <option>CRE Brokerage</option>
+              <option>CRE Debt-Equity</option>
+              <option>Developer</option>
+              <option>Interior Design</option>
+              <option>Other</option>
+            </select>
+          </label>
+        </div>
+        <label class="sc-check"><input type="checkbox" name="marketingConsent" value="yes"> Send me occasional emails from Urban Core AI Consulting about AI for AEC and commercial real estate firms. You can unsubscribe at any time.</label>
+        <div class="sc-hp" aria-hidden="true"><label>Leave this empty<input name="website" tabindex="-1" autocomplete="off"></label></div>
+        <p class="sc-error" id="err" role="alert"></p>
+        <button type="submit" class="btn-primary" id="submitBtn">Show my results</button>
+        <p class="sc-fine">We use your answers to prepare your results and follow up about them. See our <a href="/privacy">Privacy Policy</a>.</p>
+      </div>
+    </form>
+
+    <div id="results" hidden>
+      <h2>Your AI readiness score</h2>
+      <div class="sc-total"><span id="total"></span><small>/ 25</small></div>
+      <p class="sc-band" id="band"></p>
+      <p id="bandText"></p>
+      <div id="bars"></div>
+      <div id="blockers"></div>
+      <h2>What to do next</h2>
+      <p id="nextMove"></p>
+      <p>This self-assessment is a starting point. A paid <a href="/services/ai-strategy">AI Readiness Assessment</a> scores the same five dimensions using interviews, a review of your data and a map of your systems, and ends with a prioritized 90-day plan.</p>
+      <p class="page-cta"><a href="/contact" class="btn-primary">Talk through your results</a><a href="/case-studies" class="btn-outline">See case studies</a></p>
+    </div>
+  </div>
+
+  <style>
+    #results { scroll-margin-top: 96px; }
+    .scorer fieldset { border: 0; border-top: 1px solid var(--border); padding: 32px 0 8px; margin: 0; }
+    .scorer legend { font-size: 0.7rem; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: var(--taupe-dark); padding: 0; margin-bottom: 6px; }
+    .scorer .sc-dim-desc { color: var(--text-secondary); font-size: 0.92rem; margin-bottom: 18px; }
+    .scorer .sc-q { margin-bottom: 26px; }
+    .scorer .sc-q > p { font-weight: 600; margin-bottom: 10px; font-size: 1rem; }
+    .scorer .sc-opt { display: flex; gap: 12px; align-items: flex-start; padding: 10px 14px; border: 1px solid var(--border); border-radius: 8px; margin-bottom: 8px; cursor: pointer; font-size: 0.93rem; line-height: 1.5; color: var(--text-secondary); background: #fff; }
+    .scorer .sc-opt:hover { border-color: var(--slate); }
+    .scorer .sc-opt input { margin-top: 4px; accent-color: #2d3a47; }
+    .scorer .sc-opt:has(input:checked) { border-color: #2d3a47; color: var(--text); background: var(--warm-white); }
+    .scorer .sc-gate { border-top: 1px solid var(--border); padding-top: 32px; margin-top: 16px; }
+    .scorer .sc-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px 18px; margin: 18px 0; }
+    .scorer label { display: flex; flex-direction: column; gap: 6px; font-size: 0.85rem; font-weight: 600; color: var(--text); }
+    .scorer input:not([type=radio]):not([type=checkbox]), .scorer select { font: inherit; font-weight: 400; padding: 11px 12px; border: 1px solid var(--border); border-radius: 8px; background: #fff; color: var(--text); }
+    .scorer .sc-check { flex-direction: row; align-items: flex-start; gap: 10px; font-weight: 400; color: var(--text-secondary); margin-bottom: 18px; }
+    .scorer .sc-check input { margin-top: 3px; }
+    .scorer .sc-hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+    .scorer .sc-error { color: #a33; font-size: 0.9rem; min-height: 1em; }
+    .scorer .sc-fine { font-size: 0.8rem; color: var(--text-light); margin-top: 14px; }
+    .scorer .sc-total { font-size: 4rem; font-weight: 700; letter-spacing: -2px; line-height: 1; margin: 8px 0; }
+    .scorer .sc-total small { font-size: 1.2rem; color: var(--text-light); letter-spacing: 0; margin-left: 6px; }
+    .scorer .sc-band { font-size: 1.2rem; font-weight: 700; color: var(--taupe-dark); margin-bottom: 8px; }
+    .scorer .sc-bar { margin: 18px 0; }
+    .scorer .sc-bar-head { display: flex; justify-content: space-between; font-size: 0.92rem; font-weight: 600; margin-bottom: 6px; }
+    .scorer .sc-track { height: 10px; background: var(--border-light); border-radius: 6px; overflow: hidden; }
+    .scorer .sc-fill { height: 100%; background: #2d3a47; border-radius: 6px; }
+    .scorer .sc-bar p { font-size: 0.88rem; color: var(--text-secondary); margin: 6px 0 0; }
+    .scorer .sc-blocker { background: var(--warm-white); border-left: 3px solid var(--taupe-dark); padding: 14px 18px; margin: 20px 0; font-size: 0.95rem; }
+    @media (max-width: 768px) { .scorer .sc-grid { grid-template-columns: 1fr; } }
+  </style>
+
+  <script>
+  (function () {
+    var DIMS = [
+      { key: 'strategy', name: 'Strategy & Leadership', desc: 'Whether leadership has defined what AI should accomplish, named an owner and committed time and budget.',
+        qs: [
+          ['Has leadership agreed on what AI should accomplish for the firm?', ['No discussion yet', 'Interest, but no agreed goals', 'A few goals discussed informally', 'Written goals tied to business development or operations', 'Goals tied to firm targets and reviewed regularly']],
+          ['Is someone responsible for AI and automation at your firm?', ['No one', 'A few people experiment on their own', 'An informal champion', 'A named owner with time set aside', 'A named owner with budget and a reporting line to leadership']],
+          ['Is there budget for AI or automation in the next 12 months?', ['No', 'Possibly, nothing set aside', 'Ad hoc spending on tools', 'A set budget for tools and implementation', 'A budget tied to a roadmap with expected returns']]
+        ],
+        next: 'Agree on two or three business goals for AI and name one owner with real time to lead it.' },
+      { key: 'data', name: 'Data Foundation', desc: 'Whether your contact, pursuit, project and property records are complete, accurate and in one place.',
+        qs: [
+          ['Where do your client and contact records live?', ['In personal inboxes and phones', 'In individual spreadsheets', 'Partly in a shared system, partly elsewhere', 'Mostly in one shared CRM', 'All in one CRM that the whole team uses']],
+          ['How much do you trust those records to be current and accurate?', ['Not at all', 'We expect a lot of it is out of date', 'Mixed; we double-check before using it', 'Mostly accurate with known gaps', 'Accurate, owned and regularly cleaned or verified']],
+          ['If a principal or senior broker left tomorrow, what happens to their relationship history?', ['It leaves with them', 'Most of it leaves with them', 'Some is captured in shared files', 'Most is in a shared system', 'All of it is in a shared system with full history']]
+        ],
+        next: 'Consolidate contacts, pursuits and notes into one system of record, and clean or verify it before automating anything.' },
+      { key: 'systems', name: 'Systems & Integration', desc: 'Whether your CRM, accounting, email, file and project systems can share data.',
+        qs: [
+          ['How would you describe your CRM today?', ['We don’t have one', 'We have one but few people use it', 'Used by some people for some things', 'Used daily by business development', 'Used daily and connected to our other systems']],
+          ['How does information move between your systems (CRM, accounting, project tools, email)?', ['It mostly doesn’t', 'People re-key it by hand', 'Exports and imports now and then', 'Some automatic connections', 'Core systems are connected and data flows automatically']],
+          ['Do you know which of your systems can connect to other software?', ['No idea', 'Not really', 'For a few of them', 'For most of them', 'Yes, and we already use those connections']]
+        ],
+        next: 'Map your systems and who owns each one, and find the integration path (API, export or middleware) for the two that matter most.' },
+      { key: 'workflow', name: 'Workflow & Process', desc: 'Whether lead intake, go/no-go, proposals, follow-up and handoffs are defined, repeatable and owned.',
+        qs: [
+          ['What happens after a proposal or bid goes out?', ['Nothing consistent', 'Follow-up depends on whoever remembers', 'Usually followed up, timing varies', 'A defined follow-up step with an owner', 'Automated reminders and tracked outcomes']],
+          ['Are your business development workflows written down?', ['No', 'A few notes here and there', 'The main steps are documented', 'Documented with owners and handoffs', 'Documented, followed and reviewed regularly']],
+          ['How consistently do people follow the same process?', ['Everyone does it their own way', 'Some shared habits', 'Mostly consistent on the main steps', 'Consistent and measured', 'Consistent, measured and improved over time']]
+        ],
+        next: 'Map your business development workflow end to end, assign owners to each step, and pick the one step that slips most often to automate first.' },
+      { key: 'people', name: 'People, Adoption & Governance', desc: 'Whether your people are ready to use AI, and whether there are clear rules for approved tools, data use and review.',
+        qs: [
+          ['How does your team use AI tools today?', ['Not at all', 'A few people try things on their own', 'Several people use them regularly for drafting', 'Common use with shared approaches', 'Routine use built into how work gets done']],
+          ['Does the firm have rules for AI use (approved tools, what data can go in)?', ['No', 'Informal guidance only', 'A basic policy exists', 'A policy that people know and follow', 'A policy that is reviewed and enforced']],
+          ['Who checks AI-drafted work before it goes to a client?', ['No one in particular', 'It depends on the person', 'Usually the author', 'A defined reviewer for client-facing work', 'Defined review steps built into the workflow']]
+        ],
+        next: 'Approve a short list of AI tools, write a one-page use policy, and name who reviews AI-drafted work before it reaches a client.' }
+    ];
+    var BANDS = [
+      { max: 10.99, name: 'Foundational', text: 'Data and process work comes before AI. The fastest gains will come from getting your records and workflows into shape.', move: 'Consolidate your data into one system of record and map your core workflows.' },
+      { max: 15.99, name: 'Developing', text: 'You’re ready for narrow, supervised automations on a well-defined workflow.', move: 'Clean up your CRM and pilot one draft-only AI agent on a single workflow, such as proposal follow-up or RFQ intake.' },
+      { max: 20.99, name: 'Ready', text: 'You’re ready to put AI agents to work on core workflows, with human review.', move: 'Deploy two or three agents across business development and operations, each with a named reviewer.' },
+      { max: 99, name: 'Advanced', text: 'You’re ready to scale AI across the firm and connect it across systems.', move: 'Connect agents across systems, add reporting, and run a governed rollout across teams.' }
+    ];
+    var qWrap = document.getElementById('questions');
+    var n = 0;
+    DIMS.forEach(function (d, di) {
+      var fs = document.createElement('fieldset');
+      fs.innerHTML = '<legend>' + (di + 1) + ' of 5 · ' + d.name + '</legend><p class="sc-dim-desc">' + d.desc + '</p>';
+      d.qs.forEach(function (q, qi) {
+        n++;
+        var name = d.key + qi;
+        var div = document.createElement('div');
+        div.className = 'sc-q';
+        var html = '<p>' + n + '. ' + q[0] + '</p>';
+        q[1].forEach(function (opt, oi) {
+          html += '<label class="sc-opt"><input type="radio" name="' + name + '" value="' + (oi + 1) + '" required><span>' + opt + '</span></label>';
+        });
+        div.innerHTML = html;
+        fs.appendChild(div);
+      });
+      qWrap.appendChild(fs);
+    });
+
+    var form = document.getElementById('scorer');
+    var err = document.getElementById('err');
+    var btn = document.getElementById('submitBtn');
+
+    function score() {
+      var dims = {}, total = 0, answers = [];
+      DIMS.forEach(function (d) {
+        var sum = 0;
+        d.qs.forEach(function (q, qi) {
+          var el = form.querySelector('input[name="' + d.key + qi + '"]:checked');
+          var v = el ? +el.value : 0;
+          sum += v;
+          answers.push(d.name + ' | ' + q[0] + ' -> ' + (v ? v + ': ' + q[1][v - 1] : 'no answer'));
+        });
+        var avg = Math.round((sum / d.qs.length) * 10) / 10;
+        dims[d.key] = avg;
+        total += avg;
+      });
+      total = Math.round(total * 10) / 10;
+      var band = BANDS.filter(function (b) { return total <= b.max; })[0];
+      return { dims: dims, total: total, band: band, answers: answers };
+    }
+
+    function render(r) {
+      document.getElementById('total').textContent = r.total;
+      document.getElementById('band').textContent = r.band.name;
+      document.getElementById('bandText').textContent = r.band.text;
+      var bars = '', blockers = '';
+      DIMS.forEach(function (d) {
+        var v = r.dims[d.key];
+        bars += '<div class="sc-bar"><div class="sc-bar-head"><span>' + d.name + '</span><span>' + v + ' / 5</span></div><div class="sc-track"><div class="sc-fill" style="width:' + (v / 5 * 100) + '%"></div></div>' + (v < 3 ? '<p>' + d.next + '</p>' : '') + '</div>';
+        if (v < 1.5) blockers += '<div class="sc-blocker"><strong>Blocker: ' + d.name + '.</strong> Address this before investing in AI tools. ' + d.next + '</div>';
+      });
+      document.getElementById('bars').innerHTML = bars;
+      document.getElementById('blockers').innerHTML = blockers;
+      document.getElementById('nextMove').textContent = r.band.move;
+      form.hidden = true;
+      var res = document.getElementById('results');
+      res.hidden = false;
+      res.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      err.textContent = '';
+      var missing = 0;
+      DIMS.forEach(function (d) { d.qs.forEach(function (q, qi) { if (!form.querySelector('input[name="' + d.key + qi + '"]:checked')) missing++; }); });
+      if (missing) { err.textContent = 'Please answer all 15 questions (' + missing + ' left).'; return; }
+      var f = form.elements;
+      if (!f.firstName.value.trim() || !f.lastName.value.trim() || !f.company.value.trim() || !f.industry.value || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(f.email.value.trim())) {
+        err.textContent = 'Please fill in your name, a valid work email, your company and your industry.'; return;
+      }
+      var r = score();
+      btn.disabled = true; btn.textContent = 'Scoring…';
+      var payload = {
+        firstName: f.firstName.value.trim(), lastName: f.lastName.value.trim(), email: f.email.value.trim(),
+        company: f.company.value.trim(), role: f.role.value.trim(), industry: f.industry.value,
+        marketingConsent: f.marketingConsent.checked, website: f.website.value,
+        total: r.total, band: r.band.name, dims: r.dims, answers: r.answers.join('\n'), page: location.href
+      };
+      var done = function () { render(r); };
+      try {
+        fetch('/api/readiness', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) })
+          .then(done, done);
+      } catch (x) { done(); }
+      if (window.gtag) gtag('event', 'readiness_scorer_submit', { band: r.band.name, total: r.total });
+    });
+  })();
+  </script>
