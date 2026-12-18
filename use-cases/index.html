@@ -81,11 +81,11 @@
       --warm-light: #f4efe8;
       --text: #2d3a47;
       --text-secondary: #637380;
-      --text-light: #9aabb8;
+      --text-light: #637380;
       --slate: #8494a3;
       --slate-dark: #5a6b7a;
       --taupe: #c4a882;
-      --taupe-dark: #a8896a;
+      --taupe-dark: #7a6147;
       --taupe-light: #ede5d8;
       --border: #e5ddd4;
       --border-light: #f0ebe3;
@@ -123,7 +123,7 @@
       justify-content: center;
     }
     .logo-text { font-size: 1rem; font-weight: 700; color: var(--text); letter-spacing: -0.3px; }
-    .logo-text span { color: var(--slate); }
+    .logo-text span { color: var(--slate-dark); }
     .nav-links { display: flex; align-items: center; gap: 32px; }
     .nav-links a {
       color: var(--text-secondary);
@@ -355,6 +355,8 @@
     .site-links a { display: block; font-size: 0.88rem; color: var(--text-secondary); text-decoration: none; padding: 4px 0; }
     .site-links a:hover { color: var(--text); }
     @media (max-width: 768px) { .site-links { grid-template-columns: 1fr 1fr; padding: 40px 24px 24px; } }
+    .cs-body a:not([class]), .about-bio a:not([class]) { color: var(--taupe-dark); text-decoration: underline; text-decoration-color: var(--taupe); text-decoration-thickness: 1px; text-underline-offset: 3px; transition: color 0.15s; }
+    .cs-body a:not([class]):hover, .about-bio a:not([class]):hover { color: var(--text); text-decoration-color: var(--text); }
     .audience-list a, .lane-note a, .about-text a { color: inherit; text-decoration: underline; text-decoration-color: var(--taupe); text-underline-offset: 3px; }
     .audience-list a:hover, .lane-note a:hover { color: var(--slate-dark); }
     .hero-mark { position: absolute; top: 96px; right: 40px; width: 300px; height: auto; pointer-events: none; user-select: none; animation: heroMarkIn 0.9s ease-out both; }
@@ -444,8 +446,8 @@
       font-size: 0.8rem;
       color: var(--text-light);
     }
-    footer a { color: var(--text-light); text-decoration: none; }
-    footer a:hover { color: var(--text-secondary); }
+    footer a { color: var(--text-light); text-decoration: none; display: inline-block; line-height: 28px; }
+    footer a:hover { color: var(--text); }
 
     @media (max-width: 768px) {
       nav { padding: 0 24px; flex-wrap: wrap; height: auto; min-height: 72px; }
@@ -518,7 +520,7 @@
 
   <nav aria-label="Main">
     <a href="/" class="logo-wrap">
-      <span class="logo-text" style="font-size:1.25rem;font-weight:700;letter-spacing:-0.4px;color:#2d3a47;white-space:nowrap;">Urban Core <span style="color:#8494a3;font-weight:600;">AI Consulting</span></span>
+      <span class="logo-text" style="font-size:1.25rem;font-weight:700;letter-spacing:-0.4px;color:#2d3a47;white-space:nowrap;">Urban Core <span style="color:#5a6b7a;font-weight:600;">AI Consulting</span></span>
     </a>
     <button class="nav-toggle" type="button" aria-label="Menu" aria-expanded="false" aria-controls="nav-links">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>

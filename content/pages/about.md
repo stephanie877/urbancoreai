@@ -17,7 +17,7 @@ Before founding Urban Core AI Consulting, Stephanie built her career in business
 
 She started Urban Core AI Consulting in 2026 to bring practical AI and well-built CRM systems to that work. Her implementation experience spans **GoHighLevel, HubSpot, Pipedrive and Copper**, along with automation platforms such as **n8n** and **Make**, AI models such as **Claude**, and CRE tools such as **Terrakotta**.
 
-[Connect with Stephanie on LinkedIn](https://www.linkedin.com/in/stephaniecohenco/)
+[Connect with Stephanie on LinkedIn](https://www.linkedin.com/in/stephaniecohenco/) or [follow Urban Core AI Consulting](https://www.linkedin.com/company/urban-core-ai/).
 
 ## How we work
 
