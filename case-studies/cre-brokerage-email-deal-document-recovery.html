@@ -170,6 +170,39 @@
       color: var(--text);
     }
     .nav-toggle svg { width: 22px; height: 22px; }
+    .nav-links a[aria-current="page"]:not(.nav-cta) { color: var(--text); font-weight: 600; }
+    .nav-group { position: relative; }
+    .nav-drop {
+      display: inline-flex; align-items: center; gap: 6px;
+      background: none; border: 0; padding: 14px 0;
+      font: inherit; font-size: 0.88rem; font-weight: 500;
+      color: var(--text-secondary); cursor: pointer; transition: color 0.15s;
+    }
+    .nav-drop:hover, .nav-drop[aria-expanded="true"], .nav-group.current .nav-drop { color: var(--text); }
+    .nav-drop svg { width: 12px; height: 12px; transition: transform 0.15s; }
+    .nav-drop[aria-expanded="true"] svg { transform: rotate(180deg); }
+    .nav-menu {
+      display: none; position: absolute; top: 100%; left: -18px; min-width: 236px; padding: 8px;
+      background: #fff; border: 1px solid var(--border); border-radius: 10px;
+      box-shadow: 0 14px 34px rgba(45, 58, 71, 0.13);
+    }
+    .nav-group.open .nav-menu { display: block; }
+    .nav-links .nav-menu a { display: block; padding: 10px 12px; border-radius: 6px; white-space: nowrap; }
+    .nav-links .nav-menu a:hover { background: var(--warm-white); }
+    @media (max-width: 1080px) {
+      nav { flex-wrap: wrap; height: auto; min-height: 72px; }
+      nav .logo-wrap { min-height: 72px; }
+      .nav-toggle { display: inline-flex; }
+      .nav-links { display: none; width: 100%; flex-direction: column; align-items: stretch; gap: 4px; padding: 8px 0 20px; }
+      .nav-links.open { display: flex; max-height: calc(100vh - 72px); max-height: calc(100dvh - 72px); overflow-y: auto; }
+      .nav-links a { padding: 12px 4px; font-size: 1rem; }
+      .nav-links a.nav-cta { text-align: center; margin-top: 8px; padding: 14px 20px; }
+      .nav-drop { width: 100%; justify-content: space-between; padding: 12px 4px; font-size: 1rem; }
+      .nav-drop svg { width: 16px; height: 16px; }
+      .nav-menu { position: static; min-width: 0; padding: 0 0 8px 14px; border: 0; border-radius: 0; box-shadow: none; }
+      .nav-links .nav-menu a { padding: 11px 4px; font-size: 0.95rem; white-space: normal; }
+    }
+    @media (prefers-reduced-motion: reduce) { .nav-drop svg { transition: none; } }
     .skip-link {
       position: absolute; left: -999px; top: 8px;
       background: var(--text); color: #fff; padding: 10px 16px; border-radius: 6px; z-index: 200;
@@ -463,13 +496,7 @@
     footer a:hover { color: var(--text); }
 
     @media (max-width: 768px) {
-      nav { padding: 0 24px; flex-wrap: wrap; height: auto; min-height: 72px; }
-      .nav-toggle { display: inline-flex; }
-      .nav-links { display: none; width: 100%; flex-direction: column; align-items: stretch; gap: 4px; padding: 8px 0 20px; }
-      .nav-links.open { display: flex; }
-      .nav-links a { padding: 12px 4px; font-size: 1rem; }
-      .nav-links a.nav-cta { text-align: center; margin-top: 8px; padding: 14px 20px; }
-      nav .logo-wrap { min-height: 72px; }
+      nav { padding: 0 24px; }
       .hero, section { padding: 64px 24px; }
       .cta-section { padding: 72px 24px; }
       footer { padding: 24px; flex-direction: column; gap: 8px; text-align: center; }
@@ -539,10 +566,34 @@
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
     </button>
     <div class="nav-links" id="nav-links">
-      <a href="/#services">What We Do</a>
+      <div class="nav-group">
+        <button class="nav-drop" type="button" aria-expanded="false" aria-controls="menu-services">Services<svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4.5 6 7.5l3-3"/></svg></button>
+        <div class="nav-menu" id="menu-services">
+          <a href="/services/ai-strategy">AI Strategy &amp; Readiness</a>
+          <a href="/services/ai-agents">AI Agents &amp; Automation</a>
+          <a href="/services/crm-implementation">CRM Implementation</a>
+        </div>
+      </div>
+      <div class="nav-group">
+        <button class="nav-drop" type="button" aria-expanded="false" aria-controls="menu-industries">Industries<svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4.5 6 7.5l3-3"/></svg></button>
+        <div class="nav-menu" id="menu-industries">
+          <a href="/industries/architecture">Architecture</a>
+          <a href="/industries/engineering">Engineering</a>
+          <a href="/industries/construction">Construction</a>
+          <a href="/industries/commercial-real-estate">Commercial Real Estate</a>
+        </div>
+      </div>
       <a href="/case-studies">Case Studies</a>
-      <a href="/#approach">Our Approach</a>
-      <a href="/#about">About</a>
+      <div class="nav-group">
+        <button class="nav-drop" type="button" aria-expanded="false" aria-controls="menu-resources">Resources<svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4.5 6 7.5l3-3"/></svg></button>
+        <div class="nav-menu" id="menu-resources">
+          <a href="/use-cases">Use Cases</a>
+          <a href="/guides">Guides</a>
+          <a href="/workshops">Workshops</a>
+          <a href="/ai-readiness-scorer">Free AI Readiness Scorer</a>
+        </div>
+      </div>
+      <a href="/about">About</a>
       <a href="/contact" class="nav-cta">Get In Touch</a>
     </div>
   </nav>
@@ -671,13 +722,59 @@
       var btn = document.querySelector('.nav-toggle');
       var menu = document.getElementById('nav-links');
       if (!btn || !menu) return;
+      var groups = [].slice.call(menu.querySelectorAll('.nav-group'));
+      var wide = window.matchMedia('(min-width: 1081px)');
+      function setGroup(group, open) {
+        group.classList.toggle('open', open);
+        group.hovered = false;
+        group.querySelector('.nav-drop').setAttribute('aria-expanded', open ? 'true' : 'false');
+      }
+      function closeGroups(except) {
+        groups.forEach(function (g) { if (g !== except) setGroup(g, false); });
+      }
       function setOpen(open) {
         menu.classList.toggle('open', open);
         btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+        if (!open) closeGroups();
       }
+      groups.forEach(function (g) {
+        var drop = g.querySelector('.nav-drop');
+        drop.addEventListener('click', function () {
+          // A click on a menu the mouse already opened keeps it open.
+          var open = g.hovered || !g.classList.contains('open');
+          closeGroups(g);
+          setGroup(g, open);
+        });
+        g.addEventListener('pointerenter', function (e) {
+          if (e.pointerType !== 'mouse' || !wide.matches || g.classList.contains('open')) return;
+          closeGroups(g);
+          setGroup(g, true);
+          g.hovered = true;
+        });
+        g.addEventListener('pointerleave', function (e) {
+          if (e.pointerType === 'mouse' && wide.matches) setGroup(g, false);
+        });
+        g.addEventListener('focusout', function (e) {
+          if (wide.matches && e.relatedTarget && !g.contains(e.relatedTarget)) setGroup(g, false);
+        });
+      });
+      var here = location.pathname.replace(/[/]$/, '') || '/';
+      menu.querySelectorAll('a').forEach(function (a) {
+        if (a.getAttribute('href') !== here) return;
+        a.setAttribute('aria-current', 'page');
+        var g = a.closest('.nav-group');
+        if (g) g.classList.add('current');
+      });
       btn.addEventListener('click', function () { setOpen(!menu.classList.contains('open')); });
       menu.addEventListener('click', function (e) { if (e.target.tagName === 'A') setOpen(false); });
-      document.addEventListener('keydown', function (e) { if (e.key === 'Escape') setOpen(false); });
+      document.addEventListener('click', function (e) { if (wide.matches && !menu.contains(e.target)) closeGroups(); });
+      document.addEventListener('keydown', function (e) {
+        if (e.key !== 'Escape') return;
+        var g = document.activeElement.closest('.nav-group.open');
+        if (g) { g.querySelector('.nav-drop').focus(); setGroup(g, false); return; }
+        if (menu.contains(document.activeElement) && menu.classList.contains('open')) btn.focus();
+        setOpen(false);
+      });
     })();
   </script>
 

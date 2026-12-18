@@ -37,7 +37,8 @@ def base_css():
     """Reuse the homepage stylesheet so every page matches the site."""
     src = (ROOT / "index.html").read_text()
     blocks = re.findall(r"<style>(.*?)</style>", src, re.S)
-    return "".join(blocks)
+    # The "How It Connects" infographic only appears on the homepage.
+    return "".join(b for b in blocks if "/* HOW IT CONNECTS */" not in b)
 
 
 ARTICLE_CSS = """
@@ -99,10 +100,34 @@ NAV = """  <a href="#main" class="skip-link">Skip to content</a>
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
     </button>
     <div class="nav-links" id="nav-links">
-      <a href="/#services">What We Do</a>
+      <div class="nav-group">
+        <button class="nav-drop" type="button" aria-expanded="false" aria-controls="menu-services">Services<svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4.5 6 7.5l3-3"/></svg></button>
+        <div class="nav-menu" id="menu-services">
+          <a href="/services/ai-strategy">AI Strategy &amp; Readiness</a>
+          <a href="/services/ai-agents">AI Agents &amp; Automation</a>
+          <a href="/services/crm-implementation">CRM Implementation</a>
+        </div>
+      </div>
+      <div class="nav-group">
+        <button class="nav-drop" type="button" aria-expanded="false" aria-controls="menu-industries">Industries<svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4.5 6 7.5l3-3"/></svg></button>
+        <div class="nav-menu" id="menu-industries">
+          <a href="/industries/architecture">Architecture</a>
+          <a href="/industries/engineering">Engineering</a>
+          <a href="/industries/construction">Construction</a>
+          <a href="/industries/commercial-real-estate">Commercial Real Estate</a>
+        </div>
+      </div>
       <a href="/case-studies">Case Studies</a>
-      <a href="/#approach">Our Approach</a>
-      <a href="/#about">About</a>
+      <div class="nav-group">
+        <button class="nav-drop" type="button" aria-expanded="false" aria-controls="menu-resources">Resources<svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4.5 6 7.5l3-3"/></svg></button>
+        <div class="nav-menu" id="menu-resources">
+          <a href="/use-cases">Use Cases</a>
+          <a href="/guides">Guides</a>
+          <a href="/workshops">Workshops</a>
+          <a href="/ai-readiness-scorer">Free AI Readiness Scorer</a>
+        </div>
+      </div>
+      <a href="/about">About</a>
       <a href="/contact" class="nav-cta">Get In Touch</a>
     </div>
   </nav>
@@ -146,13 +171,59 @@ FOOTER = SITE_LINKS + """  <footer>
       var btn = document.querySelector('.nav-toggle');
       var menu = document.getElementById('nav-links');
       if (!btn || !menu) return;
+      var groups = [].slice.call(menu.querySelectorAll('.nav-group'));
+      var wide = window.matchMedia('(min-width: 1081px)');
+      function setGroup(group, open) {
+        group.classList.toggle('open', open);
+        group.hovered = false;
+        group.querySelector('.nav-drop').setAttribute('aria-expanded', open ? 'true' : 'false');
+      }
+      function closeGroups(except) {
+        groups.forEach(function (g) { if (g !== except) setGroup(g, false); });
+      }
       function setOpen(open) {
         menu.classList.toggle('open', open);
         btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+        if (!open) closeGroups();
       }
+      groups.forEach(function (g) {
+        var drop = g.querySelector('.nav-drop');
+        drop.addEventListener('click', function () {
+          // A click on a menu the mouse already opened keeps it open.
+          var open = g.hovered || !g.classList.contains('open');
+          closeGroups(g);
+          setGroup(g, open);
+        });
+        g.addEventListener('pointerenter', function (e) {
+          if (e.pointerType !== 'mouse' || !wide.matches || g.classList.contains('open')) return;
+          closeGroups(g);
+          setGroup(g, true);
+          g.hovered = true;
+        });
+        g.addEventListener('pointerleave', function (e) {
+          if (e.pointerType === 'mouse' && wide.matches) setGroup(g, false);
+        });
+        g.addEventListener('focusout', function (e) {
+          if (wide.matches && e.relatedTarget && !g.contains(e.relatedTarget)) setGroup(g, false);
+        });
+      });
+      var here = location.pathname.replace(/[/]$/, '') || '/';
+      menu.querySelectorAll('a').forEach(function (a) {
+        if (a.getAttribute('href') !== here) return;
+        a.setAttribute('aria-current', 'page');
+        var g = a.closest('.nav-group');
+        if (g) g.classList.add('current');
+      });
       btn.addEventListener('click', function () { setOpen(!menu.classList.contains('open')); });
       menu.addEventListener('click', function (e) { if (e.target.tagName === 'A') setOpen(false); });
-      document.addEventListener('keydown', function (e) { if (e.key === 'Escape') setOpen(false); });
+      document.addEventListener('click', function (e) { if (wide.matches && !menu.contains(e.target)) closeGroups(); });
+      document.addEventListener('keydown', function (e) {
+        if (e.key !== 'Escape') return;
+        var g = document.activeElement.closest('.nav-group.open');
+        if (g) { g.querySelector('.nav-drop').focus(); setGroup(g, false); return; }
+        if (menu.contains(document.activeElement) && menu.classList.contains('open')) btn.focus();
+        setOpen(false);
+      });
     })();
   </script>
 """
