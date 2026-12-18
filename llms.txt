@@ -25,11 +25,12 @@
 - [Deal Document Recovery](https://www.urbancoreai.com/use-cases/deal-document-recovery): Recover deal documents trapped in a broker's Outlook archive. AI-sorted folders, attachments filed by property in firm-owned storage, each linked to its source email.
 - [Proposal-to-Payment](https://www.urbancoreai.com/use-cases/proposal-to-payment-automation): Connect estimates, proposals, e-signature, deposits and invoices into one workflow for contractors and service firms. Fewer re-keying errors and faster payment.
 - [AI Proposal Automation](https://www.urbancoreai.com/use-cases/ai-proposal-automation): AI proposal automation for architecture, engineering and construction firms: first drafts of proposals and SOQs from your own project library, resumes and past submittals.
-- [Guides](https://www.urbancoreai.com/guides): Practical guides for AEC and CRE firms: Deltek Ajera CRM integration, Unanet CRM alternatives, GoHighLevel vs HubSpot, and what AI consulting costs.
+- [Guides](https://www.urbancoreai.com/guides): Practical guides for AEC and CRE firms: Deltek Vantagepoint and Ajera, Unanet CRM alternatives, GoHighLevel vs HubSpot, and what AI consulting costs.
 - [Deltek Ajera CRM Integration](https://www.urbancoreai.com/guides/deltek-ajera-crm-integration): How to integrate Deltek Ajera with a CRM: Deltek's native CRM sync, the Ajera API, middleware like n8n or Make, and what to sync between projects, clients and contacts.
 - [Unanet CRM Alternatives](https://www.urbancoreai.com/guides/unanet-crm-alternatives): Comparing Unanet CRM by Cosential alternatives for architecture, engineering and construction firms: Deltek Vantagepoint, HubSpot, GoHighLevel, Pipedrive and OpenAsset.
 - [GoHighLevel vs. HubSpot for AEC](https://www.urbancoreai.com/guides/gohighlevel-vs-hubspot-aec): GoHighLevel vs HubSpot for architecture, engineering, construction and commercial real estate firms: pricing models, seats, automation, AEC data models and which fits your team.
 - [How Much Does AI Consulting Cost?](https://www.urbancoreai.com/guides/ai-consulting-cost): 2026 AI consulting costs for small and mid-size firms: assessments, implementations and monthly AI agent programs, what drives price, and Urban Core AI's published rates.
+- [Is Deltek Vantagepoint a CRM?](https://www.urbancoreai.com/guides/deltek-vantagepoint-crm): Deltek Vantagepoint is a project-based ERP with a built-in CRM module. What it does well, where AEC business development teams find limits, and when to pair it with a dedicated CRM.
 - [Workshops](https://www.urbancoreai.com/workshops): Hands-on AI workshops for AEC marketing and business development professionals: chapter programs for groups like SMPS and in-house training for firms. Denver and Vancouver.
 
 ## Case Studies
