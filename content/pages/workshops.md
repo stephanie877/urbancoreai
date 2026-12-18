@@ -10,6 +10,16 @@ meta_description: Hands-on AI workshops for AEC marketing and business developme
 related: aec, cre
 related_heading: The work behind the workshops
 ---
+## Coming in 2027
+
+We're planning quarterly AI workshop series for 2027: four one-day sessions across the year, each building on the last. Series are in planning with:
+
+- **SMPS Utah**
+- **ASA Colorado**
+- **BD Exchange Colorado**
+
+Dates, locations and registration details will be posted here as each program is confirmed. Want to hear when they're set, or bring a series to your chapter? [Email the Urban Core team](/contact).
+
 ## Who these workshops are for
 
 - **Professional association chapters** serving AEC marketing and business development professionals, such as SMPS chapters and contractor associations, looking for a practical AI program for their members.
