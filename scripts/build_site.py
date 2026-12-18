@@ -93,7 +93,7 @@ NAV = """  <a href="#main" class="skip-link">Skip to content</a>
 
   <nav aria-label="Main">
     <a href="/" class="logo-wrap">
-      <span class="logo-text" style="font-size:1.25rem;font-weight:700;letter-spacing:-0.4px;color:#2d3a47;white-space:nowrap;">Urban Core <span style="color:#8494a3;font-weight:600;">AI Consulting</span></span>
+      <span class="logo-text" style="font-size:1.25rem;font-weight:700;letter-spacing:-0.4px;color:#2d3a47;white-space:nowrap;">Urban Core <span style="color:#5a6b7a;font-weight:600;">AI Consulting</span></span>
     </a>
     <button class="nav-toggle" type="button" aria-label="Menu" aria-expanded="false" aria-controls="nav-links">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
