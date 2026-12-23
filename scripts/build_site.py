@@ -244,6 +244,9 @@ def head(title, description, url, schema, css):
     gtag('js', new Date());
     gtag('config', 'G-TQ3EXRY246');
   </script>
+  <!-- Vercel Web Analytics -->
+  <script>window.va = window.va || function () {{ (window.vaq = window.vaq || []).push(arguments); }};</script>
+  <script defer src="/_vercel/insights/script.js"></script>
   <title>{t}</title>
   <meta name="description" content="{d}" />
   <meta property="og:type" content="article" />
