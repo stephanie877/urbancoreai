@@ -237,13 +237,16 @@ def head(title, description, url, schema, css):
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <!-- Google tag (gtag.js) -->
-  <script async src="https://www.googletagmanager.com/gtag/js?id=G-TQ3EXRY246"></script>
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-M3NN5VW4PH"></script>
   <script>
     window.dataLayer = window.dataLayer || [];
     function gtag(){{dataLayer.push(arguments);}}
     gtag('js', new Date());
-    gtag('config', 'G-TQ3EXRY246');
+    gtag('config', 'G-M3NN5VW4PH');
   </script>
+  <!-- Vercel Web Analytics -->
+  <script>window.va = window.va || function () {{ (window.vaq = window.vaq || []).push(arguments); }};</script>
+  <script defer src="/_vercel/insights/script.js"></script>
   <title>{t}</title>
   <meta name="description" content="{d}" />
   <meta property="og:type" content="article" />
