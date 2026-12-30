@@ -27,6 +27,13 @@ None of that is a business development skill problem. Your team knows who to cal
 - **Marketing in the same system.** Newsletters and campaigns sent from the same contact records, with an authenticated domain and list checks before each send.
 - **[Deltek Ajera alongside the CRM](/guides/deltek-ajera-crm-integration).** Ajera stays the system of record for active projects. When the CRM has earned daily use, we connect the two through middleware such as n8n or Make, because Ajera has no native webhooks.
 
+<figure class="testimonial">
+<blockquote>
+<p>“Between implementing a CRM and incorporating the tools Stephanie has recommended, I estimate that I'm already saving approximately 10 hours each week, freeing up valuable time for strategic initiatives, relationship-building, and business development while generating cost savings for our firm.”</p>
+</blockquote>
+<figcaption><strong>Business development lead</strong><br>Midwest architecture firm</figcaption>
+</figure>
+
 ## What results look like
 
 In one engagement, a Midwest architecture firm with healthcare and education work moved about 3,600 contacts and about 90 open opportunities into a single shared system in about five weeks. Proposal follow-up that used to depend on one person sweeping a list now arrives as a scheduled task.

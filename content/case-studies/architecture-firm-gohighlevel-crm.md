@@ -37,7 +37,15 @@ We built in two phases and deliberately left the third for later.
 
 Email and segmentation now draw from the same contact records, so targeting a market sector no longer means exporting a list, and two coordinators were trained to run it themselves.
 
-We haven't measured hours saved, and we won't claim a figure we can't support.
+We haven't measured hours saved ourselves. The BD lead gave us her own estimate, which covers the CRM and the other tools we recommended:
+
+<figure class="testimonial">
+<blockquote>
+<p>“Between implementing a CRM and incorporating the tools Stephanie has recommended, I estimate that I'm already saving approximately 10 hours each week, freeing up valuable time for strategic initiatives, relationship-building, and business development while generating cost savings for our firm.”</p>
+</blockquote>
+<figcaption><strong>Business development lead</strong><br>Midwest architecture firm</figcaption>
+</figure>
+
 ## Why It Matters for Firms Like Yours
 Firms often treat a CRM as a software purchase. Here it worked because we treated it as a data problem first. Migration and field design came first, then duplicate rules, and only then automation, and the automations that shipped are the ones the BD lead said she would use.
 
