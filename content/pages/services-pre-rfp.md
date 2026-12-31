@@ -39,6 +39,19 @@ If you use a CRM, accepted opportunities open there with the known contacts atta
 
 We set the scoring with your team: project type, size, location, stage, and whether you already know the owner, developer or architect. A stadium district plan and a small tenant finish both turn up in the public record. A healthcare architect may want neither.
 
+## Start smaller with The Built Brief
+
+If you pursue public work on the Front Range, you may not need a custom system yet. [The Built Brief](https://thebuiltbrief.com/) is a separate weekly publication from our founder, Stephanie Cohen. It reviews selected public bids and RFPs from Fort Collins to Pueblo and gives each pick a go or no-go opinion with the reason and the source. The first issue is January 19, 2027, and there's a free version.
+
+| | The Built Brief | Pre-RFP intelligence |
+|---|---|---|
+| Looks at | Public bids and RFPs that are already posted | Planning, zoning, permit and ownership records from before a solicitation |
+| Built for | Any AEC firm on the Front Range | Your firm, your markets and your criteria |
+| Arrives as | A weekly email | Records in your CRM or a private report |
+| Good for | Deciding quickly what to chase now | Meeting owners before there's something to chase |
+
+Some firms will want both: the brief for work on the street today, and a custom system for what's coming.
+
 ## Limits worth knowing
 
 - A filing is a signal. Plenty of proposed projects stall, change hands or never get built.

@@ -77,6 +77,12 @@ It's weaker at the rest. A model can misread a table in a scanned PDF. It can co
 - Public records are uneven. Some cities post documents daily. Others make you ask.
 - It doesn't replace relationships. It gives you a better reason to use them.
 
+## Before the RFP, and after it
+
+Pre-RFP intelligence covers the months before a solicitation. Once a public job is posted, the question changes from "who should we meet?" to "should we chase this?" Both deserve a system, and most firms have neither.
+
+For the second question, I publish [The Built Brief](https://thebuiltbrief.com/), and its first issue comes out today. Every Tuesday it reviews selected public bids and RFPs along Colorado's Front Range and gives a go or no-go opinion on each pick, with the reason and a link to the notice. There's a free version. It's a separate business from Urban Core AI Consulting, and I own both, so weigh the recommendation accordingly.
+
 ## How to start this week
 
 1. Pick one city and one project type.
@@ -98,7 +104,7 @@ No. Lead generation aims for volume. Pre-RFP intelligence aims for a short list 
 Mostly public sources: planning and zoning applications, commission and council agendas, building permits, property records and public capital plans. Your own contacts fill in what the records leave out.
 
 ### Does it work for public projects?
-Yes, with different sources. Capital improvement plans, bond programs and board minutes often describe public work well before a solicitation. Once a procurement is open, follow the agency's rules on contact.
+Yes, with different sources. Capital improvement plans, bond programs and board minutes often describe public work well before a solicitation. Once a procurement is open, follow the agency's rules on contact. For choosing among jobs that are already posted, The Built Brief's [go or no-go checklist](https://thebuiltbrief.com/articles/nine-checks-before-you-chase-a-public-job) is free to read.
 
 ## Sources
 
