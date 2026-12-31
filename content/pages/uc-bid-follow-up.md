@@ -36,7 +36,7 @@ In one architecture firm's CRM build, proposal follow-up that used to depend on 
 
 We map your bid or proposal stages, set the follow-up rules with your team, and connect the automation to the CRM you use. If your bids live in estimating or bid-management software, we bring the key details across so nobody re-keys them. Most firms are live within two to three weeks.
 
-Pricing: part of a [CRM implementation](/services/crm-implementation), from $9,500, or added to an existing CRM as an [AI agent program](/services/ai-agents) from $1,500 per month.
+Pricing: part of a [CRM implementation](/services/crm-implementation), from $9,500, or added to an existing CRM through the [Agent Lab](/services/agent-lab) at $4,500 per month.
 
 ## Frequently Asked Questions
 

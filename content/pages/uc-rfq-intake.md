@@ -35,7 +35,7 @@ The agent drafts and organizes. Your team makes the go/no-go call and owns every
 
 We start with ten to twenty of your recent solicitations, build the extraction around the fields your firm actually decides on, and test the agent until its summaries match what your team would have written. It runs in draft-only mode first, connected to the CRM you already use, such as GoHighLevel, HubSpot or another platform with an API.
 
-Typical build: 2 to 4 weeks. Agent programs start at $1,500 per month. See [AI agents and automation](/services/ai-agents).
+Typical build: 2 to 4 weeks. Built and managed through the [Agent Lab](/services/agent-lab) at $4,500 per month.
 
 ## Frequently Asked Questions
 

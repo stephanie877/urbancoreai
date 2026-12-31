@@ -39,7 +39,7 @@ Zoning interpretation, underwriting assumptions and contract terms need a qualif
 
 ## How to start
 
-Pick the thread that costs you the most when it's dropped. For many teams that's entitlement deadlines or investor follow-up. We build one working system around it, test it on live deals, and expand only if your team is using it. [AI agent programs](/services/ai-agents) start at $1,500 per month.
+Pick the thread that costs you the most when it's dropped. For many teams that's entitlement deadlines or investor follow-up. We build one working system around it, test it on live deals, and expand only if your team is using it. The [Agent Lab](/services/agent-lab) builds and runs one agent for $4,500 a month.
 
 ## Frequently Asked Questions
 

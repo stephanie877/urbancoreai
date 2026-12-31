@@ -139,6 +139,7 @@ NAV = """  <a href="#main" class="skip-link">Skip to content</a>
         <div class="nav-menu" id="menu-services">
           <a href="/services/ai-strategy">AI Strategy &amp; Readiness</a>
           <a href="/services/ai-agents">AI Agents &amp; Automation</a>
+          <a href="/services/agent-lab">Agent Lab</a>
           <a href="/services/business-development-automation">BD Automation</a>
           <a href="/services/pre-rfp-intelligence">Pre-RFP Intelligence</a>
           <a href="/services/crm-implementation">CRM Implementation</a>
@@ -184,7 +185,7 @@ CTA = """  <div class="cta-section">
 """
 
 SITE_LINKS = """  <div class="site-links">
-    <div><h4>Services</h4><a href="/services/ai-strategy">AI Strategy &amp; Readiness</a><a href="/services/ai-agents">AI Agents &amp; Automation</a><a href="/services/business-development-automation">BD Automation</a><a href="/services/pre-rfp-intelligence">Pre-RFP Intelligence</a><a href="/services/crm-implementation">CRM Implementation</a></div>
+    <div><h4>Services</h4><a href="/services/ai-strategy">AI Strategy &amp; Readiness</a><a href="/services/ai-agents">AI Agents &amp; Automation</a><a href="/services/agent-lab">Agent Lab</a><a href="/services/business-development-automation">BD Automation</a><a href="/services/pre-rfp-intelligence">Pre-RFP Intelligence</a><a href="/services/crm-implementation">CRM Implementation</a></div>
     <div><h4>Industries</h4><a href="/industries/aec">AEC Firms</a><a href="/industries/architecture">Architecture</a><a href="/industries/engineering">Engineering</a><a href="/industries/construction">Construction</a><a href="/industries/commercial-real-estate">Commercial Real Estate</a><a href="/industries/developers">Real Estate Developers</a></div>
     <div><h4>Resources</h4><!--insights--><a href="/use-cases">Use Cases</a><a href="/guides">Guides</a><a href="/workshops">Workshops</a><a href="/ai-readiness-scorer">Free AI Readiness Scorer</a></div>
     <div><h4>Company</h4><a href="/about">About</a><a href="/case-studies">Case Studies</a><a href="/contact">Contact</a></div>
@@ -598,16 +599,16 @@ def prepare_insight(p):
     p["h1"] = p["title"]
     p["crumb"] = re.sub(r"<[^>]+>", "", p["title"])
     p["label"] = f"Insights · {p['topic']}"
-    byline = (f'<p><em>By <a href="/about">Stephanie Cohen</a>, founder of Urban Core AI Consulting and former '
-              f'Director of Business Development at KTGY. Published {long_date(p["date"])}.</em></p>\n')
+    byline = (f'<p><em>By <a href="/about">Stephanie Cohen</a>, founder of Urban Core AI Consulting, with a '
+              f'background at national architecture firms and general contractors. Published {long_date(p["date"])}.</em></p>\n')
     p["body"] = byline + p["body"]
     return p
 
 
 def build_insights_hub(posts, css):
     url = f"{SITE}/insights"
-    title = "Insights: AI and Business Development for AEC and CRE | Urban Core AI"
-    desc = ("Weekly articles on AI, business development and project intelligence for architecture, "
+    title = "Insights: Practical AI for AEC and Commercial Real Estate | Urban Core AI"
+    desc = ("Weekly articles on AI agents, automation, data and winning work for architecture, "
             "engineering, construction and commercial real estate firms, by Stephanie Cohen.")
     schema = {"@context": "https://schema.org", "@graph": [
         {"@type": "CollectionPage", "name": "Insights", "url": url, "description": desc,
@@ -622,7 +623,7 @@ f"""
   <div class="hero">
     <div class="crumbs"><a href="/">Home</a> / Insights</div>
     <div class="hero-label">Insights</div>
-    <h1>AI and business development <em>for the built environment.</em></h1>
+    <h1>Practical AI <em>for the built environment.</em></h1>
     <p class="hero-sub">One article a week for architecture, engineering, construction and commercial real estate leaders, with sources you can check.</p>
   </div>
   <hr class="divider"/>

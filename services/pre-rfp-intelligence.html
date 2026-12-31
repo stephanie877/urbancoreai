@@ -432,11 +432,13 @@
     .site-links a { display: block; font-size: 0.88rem; color: var(--text-secondary); text-decoration: none; padding: 4px 0; }
     .site-links a:hover { color: var(--text); }
     .testimonial { background: var(--warm-white); border: 1px solid var(--border); border-left: 4px solid var(--taupe); border-radius: 12px; padding: 32px 36px; margin: 40px 0; }
+    .home-quote { max-width: 1100px; margin: 0 auto; padding: 0 60px 56px; }
+    .home-quote .testimonial { margin: 0; }
     .testimonial blockquote { margin: 0; }
     .testimonial blockquote p, .cs-body .testimonial blockquote p { font-size: 1.15rem; line-height: 1.7; margin-bottom: 14px; }
     .testimonial figcaption { font-size: 0.92rem; color: var(--text-secondary); margin-top: 6px; }
     .testimonial figcaption strong { font-weight: 600; }
-    @media (max-width: 768px) { .testimonial { padding: 24px; } }
+    @media (max-width: 768px) { .testimonial { padding: 24px; } .home-quote { padding: 0 24px 40px; } }
     @media (max-width: 768px) { .site-links { grid-template-columns: 1fr 1fr; padding: 40px 24px 24px; } }
     .cs-body a:not([class]), .about-bio a:not([class]) { color: var(--taupe-dark); text-decoration: underline; text-decoration-color: var(--taupe); text-decoration-thickness: 1px; text-underline-offset: 3px; transition: color 0.15s; }
     .cs-body a:not([class]):hover, .about-bio a:not([class]):hover { color: var(--text); text-decoration-color: var(--text); }
@@ -608,6 +610,7 @@
         <div class="nav-menu" id="menu-services">
           <a href="/services/ai-strategy">AI Strategy &amp; Readiness</a>
           <a href="/services/ai-agents">AI Agents &amp; Automation</a>
+          <a href="/services/agent-lab">Agent Lab</a>
           <a href="/services/business-development-automation">BD Automation</a>
           <a href="/services/pre-rfp-intelligence">Pre-RFP Intelligence</a>
           <a href="/services/crm-implementation">CRM Implementation</a>
@@ -694,7 +697,7 @@
 </li>
 </ul>
 <h2>How we start</h2>
-<p>We begin with one market and one or two project types, then compare what the system finds with what your BD team already knew about. That test tells you quickly whether it's adding anything. Pricing depends on the number of sources and markets, and is quoted after a short scoping call. AI agent programs in general start at <a href="/services/ai-agents">$1,500 per month</a>.</p>
+<p>We begin with one market and one or two project types, then compare what the system finds with what your BD team already knew about. That test tells you quickly whether it's adding anything. More sources and markets are quoted after a short scoping call. Ongoing monitoring for one market runs through the <a href="/services/agent-lab">Agent Lab</a>, at $4,500 a month.</p>
     <h2>Frequently asked questions</h2>
     <div class="faq">
       <details><summary>Is this the same as a construction leads subscription?</summary><p>No. Subscription services sell the same database to every subscriber. We build monitoring around your criteria and your markets, and the results live in your systems. Some firms use both.</p></details>
@@ -746,7 +749,7 @@
   </main>
 
   <div class="site-links">
-    <div><h4>Services</h4><a href="/services/ai-strategy">AI Strategy &amp; Readiness</a><a href="/services/ai-agents">AI Agents &amp; Automation</a><a href="/services/business-development-automation">BD Automation</a><a href="/services/pre-rfp-intelligence">Pre-RFP Intelligence</a><a href="/services/crm-implementation">CRM Implementation</a></div>
+    <div><h4>Services</h4><a href="/services/ai-strategy">AI Strategy &amp; Readiness</a><a href="/services/ai-agents">AI Agents &amp; Automation</a><a href="/services/agent-lab">Agent Lab</a><a href="/services/business-development-automation">BD Automation</a><a href="/services/pre-rfp-intelligence">Pre-RFP Intelligence</a><a href="/services/crm-implementation">CRM Implementation</a></div>
     <div><h4>Industries</h4><a href="/industries/aec">AEC Firms</a><a href="/industries/architecture">Architecture</a><a href="/industries/engineering">Engineering</a><a href="/industries/construction">Construction</a><a href="/industries/commercial-real-estate">Commercial Real Estate</a><a href="/industries/developers">Real Estate Developers</a></div>
     <div><h4>Resources</h4><a href="/use-cases">Use Cases</a><a href="/guides">Guides</a><a href="/workshops">Workshops</a><a href="/ai-readiness-scorer">Free AI Readiness Scorer</a></div>
     <div><h4>Company</h4><a href="/about">About</a><a href="/case-studies">Case Studies</a><a href="/contact">Contact</a></div>

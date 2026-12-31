@@ -48,7 +48,7 @@ We set the scoring with your team: project type, size, location, stage, and whet
 
 ## How we start
 
-We begin with one market and one or two project types, then compare what the system finds with what your BD team already knew about. That test tells you quickly whether it's adding anything. Pricing depends on the number of sources and markets, and is quoted after a short scoping call. AI agent programs in general start at [$1,500 per month](/services/ai-agents).
+We begin with one market and one or two project types, then compare what the system finds with what your BD team already knew about. That test tells you quickly whether it's adding anything. More sources and markets are quoted after a short scoping call. Ongoing monitoring for one market runs through the [Agent Lab](/services/agent-lab), at $4,500 a month.
 
 ## Frequently Asked Questions
 

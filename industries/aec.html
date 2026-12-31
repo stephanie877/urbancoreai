@@ -76,7 +76,7 @@
           "name": "What size of firm do you work with?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Mostly small and mid-size firms, where one or two people carry business development or marketing. We take on a small number of clients at a time."
+            "text": "Mostly small and mid-size firms, where a few people carry most of the operational load. We take on a small number of clients at a time."
           }
         },
         {
@@ -84,7 +84,7 @@
           "name": "Do you build design or BIM tools?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "No. We work on business development, client relationships and operations. For computational design or BIM automation, you want a specialist in those tools."
+            "text": "No. We work on the business side of the firm: operations, documents, data, client relationships and winning work. For computational design or BIM automation, you want a specialist in those tools."
           }
         },
         {
@@ -420,11 +420,13 @@
     .site-links a { display: block; font-size: 0.88rem; color: var(--text-secondary); text-decoration: none; padding: 4px 0; }
     .site-links a:hover { color: var(--text); }
     .testimonial { background: var(--warm-white); border: 1px solid var(--border); border-left: 4px solid var(--taupe); border-radius: 12px; padding: 32px 36px; margin: 40px 0; }
+    .home-quote { max-width: 1100px; margin: 0 auto; padding: 0 60px 56px; }
+    .home-quote .testimonial { margin: 0; }
     .testimonial blockquote { margin: 0; }
     .testimonial blockquote p, .cs-body .testimonial blockquote p { font-size: 1.15rem; line-height: 1.7; margin-bottom: 14px; }
     .testimonial figcaption { font-size: 0.92rem; color: var(--text-secondary); margin-top: 6px; }
     .testimonial figcaption strong { font-weight: 600; }
-    @media (max-width: 768px) { .testimonial { padding: 24px; } }
+    @media (max-width: 768px) { .testimonial { padding: 24px; } .home-quote { padding: 0 24px 40px; } }
     @media (max-width: 768px) { .site-links { grid-template-columns: 1fr 1fr; padding: 40px 24px 24px; } }
     .cs-body a:not([class]), .about-bio a:not([class]) { color: var(--taupe-dark); text-decoration: underline; text-decoration-color: var(--taupe); text-decoration-thickness: 1px; text-underline-offset: 3px; transition: color 0.15s; }
     .cs-body a:not([class]):hover, .about-bio a:not([class]):hover { color: var(--text); text-decoration-color: var(--text); }
@@ -596,6 +598,7 @@
         <div class="nav-menu" id="menu-services">
           <a href="/services/ai-strategy">AI Strategy &amp; Readiness</a>
           <a href="/services/ai-agents">AI Agents &amp; Automation</a>
+          <a href="/services/agent-lab">Agent Lab</a>
           <a href="/services/business-development-automation">BD Automation</a>
           <a href="/services/pre-rfp-intelligence">Pre-RFP Intelligence</a>
           <a href="/services/crm-implementation">CRM Implementation</a>
@@ -678,7 +681,7 @@
 </tr>
 </tbody>
 </table>
-<p>We work mostly in the first four rows. That is where our founder spent her career, and where small and mid-size firms tend to have the least support.</p>
+<p>You don't need to cover every row. Pick the one where work gets dropped or re-typed most often, and start there.</p>
 <h2>Choose your discipline</h2>
 <ul>
 <li>
@@ -709,8 +712,8 @@
 <p>Most AEC firms already run an accounting or ERP platform, a file server, Microsoft 365 or Google Workspace, and some form of CRM. We build on those. We've written guides on <a href="/guides/deltek-ajera-crm-integration">Deltek Ajera</a>, <a href="/guides/deltek-vantagepoint-crm">Deltek Vantagepoint</a> and <a href="/guides/unanet-crm-alternatives">Unanet CRM alternatives</a> so you can see how we think about them before you call.</p>
     <h2>Frequently asked questions</h2>
     <div class="faq">
-      <details><summary>What size of firm do you work with?</summary><p>Mostly small and mid-size firms, where one or two people carry business development or marketing. We take on a small number of clients at a time.</p></details>
-      <details><summary>Do you build design or BIM tools?</summary><p>No. We work on business development, client relationships and operations. For computational design or BIM automation, you want a specialist in those tools.</p></details>
+      <details><summary>What size of firm do you work with?</summary><p>Mostly small and mid-size firms, where a few people carry most of the operational load. We take on a small number of clients at a time.</p></details>
+      <details><summary>Do you build design or BIM tools?</summary><p>No. We work on the business side of the firm: operations, documents, data, client relationships and winning work. For computational design or BIM automation, you want a specialist in those tools.</p></details>
       <details><summary>Can AI use our past proposals and project data safely?</summary><p>Yes, with the right setup. We tell you which AI services will touch your content and on what terms before anything is built, and you approve them.</p></details>
     </div>
   </div>
@@ -758,7 +761,7 @@
   </main>
 
   <div class="site-links">
-    <div><h4>Services</h4><a href="/services/ai-strategy">AI Strategy &amp; Readiness</a><a href="/services/ai-agents">AI Agents &amp; Automation</a><a href="/services/business-development-automation">BD Automation</a><a href="/services/pre-rfp-intelligence">Pre-RFP Intelligence</a><a href="/services/crm-implementation">CRM Implementation</a></div>
+    <div><h4>Services</h4><a href="/services/ai-strategy">AI Strategy &amp; Readiness</a><a href="/services/ai-agents">AI Agents &amp; Automation</a><a href="/services/agent-lab">Agent Lab</a><a href="/services/business-development-automation">BD Automation</a><a href="/services/pre-rfp-intelligence">Pre-RFP Intelligence</a><a href="/services/crm-implementation">CRM Implementation</a></div>
     <div><h4>Industries</h4><a href="/industries/aec">AEC Firms</a><a href="/industries/architecture">Architecture</a><a href="/industries/engineering">Engineering</a><a href="/industries/construction">Construction</a><a href="/industries/commercial-real-estate">Commercial Real Estate</a><a href="/industries/developers">Real Estate Developers</a></div>
     <div><h4>Resources</h4><a href="/use-cases">Use Cases</a><a href="/guides">Guides</a><a href="/workshops">Workshops</a><a href="/ai-readiness-scorer">Free AI Readiness Scorer</a></div>
     <div><h4>Company</h4><a href="/about">About</a><a href="/case-studies">Case Studies</a><a href="/contact">Contact</a></div>

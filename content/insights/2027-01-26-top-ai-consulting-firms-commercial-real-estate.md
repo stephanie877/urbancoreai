@@ -18,7 +18,7 @@ related_heading: Our commercial real estate work
 - You're a large Canadian owner or operator: Deloitte Canada
 - You want one defined build from a small shop: SFAI Labs
 - You want to learn by building with the consultant: The AI Consulting Network
-- Your CRM, ownership data or broker follow-up is the problem: Urban Core AI Consulting
+- You want agents built and run inside your existing systems, or your records need fixing first: Urban Core AI Consulting
 - You're a mid-market company that needs custom software and integration: Xcelacore
 
 ## Side by side
@@ -29,7 +29,7 @@ related_heading: Our commercial real estate work
 | **[Deloitte Canada](https://www.deloitte.com/ca/en/Industries/real-estate/perspectives/ai-commercial-real-estate.html)** | Real estate and technology specialists for large and medium-scale owners | None listed | Likely more than a small brokerage needs |
 | **[SFAI Labs](https://sfailabs.com/guides/best-ai-consulting-firms-real-estate)** | Boutique builds for small CRE firms | Its guide puts boutique shops like itself at $5,000 to $50,000 per build, or $2,500 to $15,000 a month | Those are category ranges, not a quote |
 | **[The AI Consulting Network](https://www.theaiconsultingnetwork.com/)** | Founder-led working sessions on underwriting, reporting and operations | $500 strategy call, credited if you go ahead | Your team learns to run it, so set aside their time |
-| **[Urban Core AI Consulting](/)** | CRM migration, ownership verification and AI agents for CRE and AEC | Assessment $7,500, CRM from $9,500, agent programs from $1,500 a month | New and small, with limited openings |
+| **[Urban Core AI Consulting](/)** | Managed AI agents, document recovery, data verification and CRM for CRE and AEC | Assessment $7,500, CRM from $9,500, managed agent $4,500 a month | New and small, with limited openings |
 | **[Xcelacore](https://xcelacore.com/best-ai-consultants-commercial-real-estate/)** | Illinois software and integration firm that lists CRE as a priority industry | None found | It also serves hospitality, healthcare and education |
 
 ## Match the firm to the problem

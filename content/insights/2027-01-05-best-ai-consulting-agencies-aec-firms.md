@@ -20,7 +20,7 @@ The right firm depends on what you need to have at the end.
 - A formal roadmap for a mid-market firm: look at Dan Cumberland Labs.
 - A low-cost first prototype or a small monthly retainer: look at AEC Hub.
 - Hands-on Claude setup alongside your team: look at POLR AI.
-- Business development, CRM and pursuit workflows: look at us, Urban Core AI Consulting.
+- A working AI agent or system, built and run for you: look at us, Urban Core AI Consulting.
 
 ## How the five compare
 
@@ -29,7 +29,7 @@ The right firm depends on what you need to have at the end.
 | **[AEC Hub](https://www.aechub.org/services)** | AI strategy and custom applications for architecture and engineering firms | Proof of concept $1,000, applications from $5,000, retainer from $1,000 a month | Small firms, or a firm testing one idea |
 | **[Dan Cumberland Labs](https://dancumberlandlabs.com/service/)** | Roadmaps, training and workflow rebuilds for mid-market AEC firms | Roadmap from $50,000 for companies with $20 million or more in revenue | Firms of roughly 100 to 500 people |
 | **[POLR AI](https://polrai.com/)** | Workflow automation, custom tools, training and Claude implementation | None listed | Teams that want to build alongside a consultant |
-| **[Urban Core AI Consulting](/)** | AI agents, business development automation and CRM for AEC and commercial real estate | Assessment $7,500, agent programs from $1,500 a month, CRM from $9,500 | Small and mid-size firms whose problem is winning and tracking work |
+| **[Urban Core AI Consulting](/)** | AI agents, automation and data systems across operations, documents, client relationships and winning work | Assessment $7,500, managed agent $4,500 a month, CRM from $9,500 | Small and mid-size firms that want something built and maintained inside their existing tools |
 | **[YegaTech](https://yegatech.com/)** | AI strategy, governance, training and keynotes for AEC firms | None listed | Leadership teams setting direction |
 
 Prices describe different things, so don't compare them line by line. A $50,000 roadmap for a 250-person firm and a $1,000 prototype for a studio of eight are answers to different questions.
@@ -50,7 +50,9 @@ Based in Chandler, Arizona, POLR AI serves AEC along with manufacturing and dist
 
 ### Urban Core AI Consulting
 
-That's us. Stephanie Cohen founded the firm in 2026 after leading business development at KTGY and running Mod Box Builders. We publish [seven case studies](/case-studies) with clients anonymized, including one architecture firm and one structural engineering firm. We're a small, new practice and take a limited number of clients. We don't do BIM automation, computational design or company-wide change programs for very large firms.
+That's us. We work with architecture, engineering, construction and commercial real estate firms, and we build things: agents that file documents, take in requests, check records and prepare follow-up, inside the systems a firm already uses. There are three ways in. The [readiness assessment](/services/ai-strategy) ends with a ranked plan. The [Agent Lab](/services/agent-lab) builds and runs one agent for a monthly fee. [CRM implementation](/services/crm-implementation) covers firms whose records need a proper home first.
+
+Our [seven published case studies](/case-studies) range from recovering more than 6,400 deal documents out of one inbox to a structural engineering firm's website migration, with clients anonymized. Stephanie Cohen founded the firm in 2026 after a career with national architecture firms and general contractors, including time as CEO of Mod Box Builders. We're small and new, and we take a limited number of clients. We don't do BIM automation, computational design or company-wide change programs for very large firms.
 
 ### YegaTech
 
@@ -68,7 +70,7 @@ Finish this sentence before the first call: "In six months, we'll know this work
 
 ### Ask for work that resembles yours
 
-AEC experience covers a lot of ground. A consultant who automated quantity takeoffs may know nothing about SOQs. Ask what was built, who uses it today and what went wrong.
+AEC experience covers a lot of ground. A consultant who automated quantity takeoffs may know nothing about document control, and the reverse. Ask what was built, who uses it today and what went wrong.
 
 ### Get five answers in writing
 
@@ -92,7 +94,7 @@ If you want staff to write better emails and summarize meetings, buy business li
 Among the firms here that publish prices, paid first steps run from a $1,000 proof of concept to a $50,000 roadmap. Our [cost guide](/guides/ai-consulting-cost) covers wider market ranges and what drives them.
 
 ### Should we hire an AEC specialist or a general AI firm?
-For pursuits, proposals and project workflows, industry knowledge shortens the learning curve. For a data platform or a custom software product, engineering depth may matter more than AEC background.
+For project documents, proposals, field reporting and client data, industry knowledge shortens the learning curve. For a data platform or a custom software product, engineering depth may matter more than AEC background.
 
 ### Why did you include your own firm?
 Because leaving ourselves out and hoping you'd notice the byline seemed less honest. Judge us by the same five questions.

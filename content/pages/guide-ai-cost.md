@@ -44,7 +44,7 @@ We publish our starting prices because we think you should know before you call:
 - **AI Readiness Assessment: $7,500 fixed fee** for firms of up to about 50 people, credited toward any implementation booked within 60 days. [Details](/services/ai-strategy)
 - **CRM implementation: from $9,500.** [Details](/services/crm-implementation)
 - **Data verification and migration: from $7,500.**
-- **AI agent programs: from $1,500 per month.** [Details](/services/ai-agents)
+- **Agent Lab: $4,500 per month** for one managed AI agent, with a three-month minimum. [Details](/services/agent-lab)
 
 Every engagement is fixed in scope and price before work starts. We don't bill by the hour.
 

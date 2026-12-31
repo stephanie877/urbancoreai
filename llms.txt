@@ -10,6 +10,7 @@
 - [Contact](https://www.urbancoreai.com/contact)
 - [CRM Implementation](https://www.urbancoreai.com/services/crm-implementation): CRM implementation for architecture, engineering, construction and commercial real estate firms: data migration and verification, custom data models and BD automation.
 - [AI Agents & Automation](https://www.urbancoreai.com/services/ai-agents): AI agents and automation for AEC and commercial real estate firms: RFQ intake, follow-up, data enrichment, document recovery and phone coverage, built into your existing tools.
+- [Agent Lab](https://www.urbancoreai.com/services/agent-lab): One AI agent, built, run and maintained for your firm. Works in your existing systems, with a person approving the work. $4,500 a month.
 - [AI Strategy & Readiness](https://www.urbancoreai.com/services/ai-strategy): An AI readiness assessment for architecture, engineering, construction and commercial real estate firms: workflow review, data review and a prioritized implementation plan.
 - [BD Automation](https://www.urbancoreai.com/services/business-development-automation): Business development automation for AEC and CRE firms: opportunity tracking, RFQ intake, proposal follow-up, relationship upkeep and win/loss reporting in your CRM.
 - [Pre-RFP Intelligence](https://www.urbancoreai.com/services/pre-rfp-intelligence): Pre-RFP intelligence for architects, engineers and contractors: planning, rezoning and permit records, scored to your criteria and sent to your CRM.

@@ -33,7 +33,7 @@ In one brokerage we worked with, 78% of the records that had an owner in both th
 
 ## How we build it
 
-We start with a sample of your properties to measure how far your data has drifted, then run verification and enrichment as a scoped project before connecting the ongoing automation. Data verification projects start at $7,500. Ongoing prospecting automation runs as an [AI agent program](/services/ai-agents) from $1,500 per month.
+We start with a sample of your properties to measure how far your data has drifted, then run verification and enrichment as a scoped project before connecting the ongoing automation. Data verification projects start at $7,500. Ongoing prospecting automation runs through the [Agent Lab](/services/agent-lab) at $4,500 per month.
 
 ## Frequently Asked Questions
 

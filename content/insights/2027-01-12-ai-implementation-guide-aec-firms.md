@@ -90,7 +90,7 @@ Take a baseline before launch. Afterward, measure the same things:
 - Use, meaning how many people still use it in week eight
 - Business result, such as follow-ups completed or proposals submitted
 
-Here's the arithmetic with made-up numbers. Suppose reading an RFQ takes 90 minutes, the firm reads 12 a month, and the agent cuts that to 25 minutes of review. That saves 13 hours a month. At a loaded cost of $80 an hour, it's worth $1,040. If the system costs $1,500 a month to run, time savings alone don't pay for it. The case would have to rest on something else, like catching two good RFQs a year that would have been skimmed.
+Here's the arithmetic with made-up numbers. Suppose reading an RFQ takes 90 minutes, the firm reads 12 a month, and the agent cuts that to 25 minutes of review. That saves 13 hours a month. At a loaded cost of $80 an hour, it's worth $1,040. If the system costs $2,500 a month to run, time savings alone don't pay for it. The case would have to rest on something else, like catching two good RFQs a year that would have been skimmed.
 
 Do that sum before you buy. It's better to find out on paper.
 

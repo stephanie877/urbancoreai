@@ -21,7 +21,7 @@ related_heading: Related work
 | Delivery | Meeting notes, RFI and submittal logs, daily report drafts | Technical and contractual judgment |
 | Closeout | Document collection, warranty reminders, turning a finished project into a usable project sheet | Client relationship |
 
-We work mostly in the first four rows. That is where our founder spent her career, and where small and mid-size firms tend to have the least support.
+You don't need to cover every row. Pick the one where work gets dropped or re-typed most often, and start there.
 
 ## Choose your discipline
 
@@ -46,10 +46,10 @@ Most AEC firms already run an accounting or ERP platform, a file server, Microso
 ## Frequently Asked Questions
 
 ### What size of firm do you work with?
-Mostly small and mid-size firms, where one or two people carry business development or marketing. We take on a small number of clients at a time.
+Mostly small and mid-size firms, where a few people carry most of the operational load. We take on a small number of clients at a time.
 
 ### Do you build design or BIM tools?
-No. We work on business development, client relationships and operations. For computational design or BIM automation, you want a specialist in those tools.
+No. We work on the business side of the firm: operations, documents, data, client relationships and winning work. For computational design or BIM automation, you want a specialist in those tools.
 
 ### Can AI use our past proposals and project data safely?
 Yes, with the right setup. We tell you which AI services will touch your content and on what terms before anything is built, and you approve them.

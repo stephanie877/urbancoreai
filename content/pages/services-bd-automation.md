@@ -11,9 +11,9 @@ meta_title: Business Development Automation for AEC & CRE Firms | Urban Core AI
 meta_description: Business development automation for AEC and CRE firms: opportunity tracking, RFQ intake, proposal follow-up, relationship upkeep and win/loss reporting in your CRM.
 related: architecture-firm-gohighlevel-crm, cre-capital-raising-copper-crm, cre-brokerage-gohighlevel-crm-migration
 related_heading: Business development systems we've built
-price: 1500
+price: 4500
 price_unit: MON
-price_label: Business development agent program
+price_label: Urban Core Agent Lab
 ---
 ## Where pursuits leak
 
@@ -49,7 +49,7 @@ A Midwest architecture firm moved about 3,600 contacts and about 90 open opportu
 1. **Build one workflow.** It runs in draft-only mode against your real pursuits while your team corrects it.
 1. **Hand it over.** We document it, name an owner and train the people who use it.
 
-Agent programs start at **$1,500 per month**. If you also need a CRM, implementations start at **$9,500**. Scope and price are agreed in writing before work begins.
+One managed agent through the [Agent Lab](/services/agent-lab) is **$4,500 a month**, with a three-month minimum. If you also need a CRM, implementations start at **$9,500**. Scope and price are agreed in writing before work begins.
 
 ## Frequently Asked Questions
 
