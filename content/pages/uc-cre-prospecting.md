@@ -14,7 +14,7 @@ related_heading: CRE data work we've delivered
 
 Prospecting lives or dies on data quality. Brokers call the owner listed in the CRM and learn the building sold years ago. They text a number that turns out to be a landline. Two brokers work the same owner from opposite ends. And every hour spent looking up who owns a building on the county website is an hour not spent on the phone.
 
-In one brokerage we worked with, 78% of the ownership records in the CRM disagreed with the county.
+In one brokerage we worked with, 78% of the records that had an owner in both the CRM and the county file disagreed.
 
 ## What the automation does
 
@@ -33,7 +33,7 @@ In one brokerage we worked with, 78% of the ownership records in the CRM disagre
 
 ## How we build it
 
-We start with a sample of your properties to measure how far your data has drifted, then run verification and enrichment as a scoped project before connecting the ongoing automation. Data verification projects start at $7,500. Ongoing prospecting automation runs as an [AI agent program](/services/ai-agents) from $1,500 per month.
+We start with a sample of your properties to measure how far your data has drifted, then run verification and enrichment as a scoped project before connecting the ongoing automation. Data verification projects start at $7,500. Ongoing prospecting automation runs through the [Agent Lab](/services/agent-lab) at $4,500 per month.
 
 ## Frequently Asked Questions
 

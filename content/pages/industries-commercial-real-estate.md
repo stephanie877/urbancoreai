@@ -27,7 +27,7 @@ Over time the data drifts. Buildings trade, entities restructure, and the CRM ne
 
 ## What results look like
 
-- One brokerage found that 78% of its CRM's ownership records disagreed with county records, before it migrated them. Roughly 18,000 properties now carry a verified owner.
+- Before migrating, one brokerage compared its CRM with county records. Where both listed an owner, 78% disagreed. Roughly 18,000 properties now carry a verified owner.
 - A capital-raising firm went from about 120 usable CRM records to more than 1,150 enriched contacts in about three weeks.
 - More than 6,400 deal documents were recovered from one broker's Outlook archive and filed by property.
 

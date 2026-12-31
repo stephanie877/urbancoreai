@@ -1,0 +1,36 @@
+name: Publish weekly insight
+
+# Rebuilds the site so any post whose date has arrived goes live.
+# Tuesday about 6 AM Denver (7 AM in summer). Wednesday is a safety net:
+# it does nothing if Tuesday's run worked.
+on:
+  schedule:
+    - cron: "5 13 * * 2,3"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency: publish-insights
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - run: pip install markdown==3.11
+      - run: python -B scripts/build_site.py
+      - name: Commit if a new post went live
+        run: |
+          if [ -z "$(git status --porcelain)" ]; then
+            echo "Nothing due today."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "Publish scheduled insight"
+          git push

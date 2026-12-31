@@ -1,6 +1,6 @@
 # Urban Core AI Consulting
 
-> Practical AI and CRM implementation for AEC and commercial real estate teams. Improve business development, relationship tracking and everyday operations. Offices in Denver, CO and Vancouver, BC.
+> AI consulting and automation for AEC and commercial real estate firms: AI agents, business development automation, project intelligence and CRM implementation. Offices in Denver, CO and Vancouver, BC.
 
 ## Pages
 
@@ -10,11 +10,16 @@
 - [Contact](https://www.urbancoreai.com/contact)
 - [CRM Implementation](https://www.urbancoreai.com/services/crm-implementation): CRM implementation for architecture, engineering, construction and commercial real estate firms: data migration and verification, custom data models and BD automation.
 - [AI Agents & Automation](https://www.urbancoreai.com/services/ai-agents): AI agents and automation for AEC and commercial real estate firms: RFQ intake, follow-up, data enrichment, document recovery and phone coverage, built into your existing tools.
+- [Agent Lab](https://www.urbancoreai.com/services/agent-lab): One AI agent, built, run and maintained for your firm. Works in your existing systems, with a person approving the work. $4,500 a month.
 - [AI Strategy & Readiness](https://www.urbancoreai.com/services/ai-strategy): An AI readiness assessment for architecture, engineering, construction and commercial real estate firms: workflow review, data review and a prioritized implementation plan.
+- [BD Automation](https://www.urbancoreai.com/services/business-development-automation): Business development automation for AEC and CRE firms: opportunity tracking, RFQ intake, proposal follow-up, relationship upkeep and win/loss reporting in your CRM.
+- [Pre-RFP Intelligence](https://www.urbancoreai.com/services/pre-rfp-intelligence): Pre-RFP intelligence for architects, engineers and contractors: planning, rezoning and permit records, scored to your criteria and sent to your CRM.
+- [AEC Firms](https://www.urbancoreai.com/industries/aec): AI consulting for architecture, engineering and construction firms: where AI helps across pursuits, proposals, projects and closeout, and how to choose a first step.
 - [Architecture](https://www.urbancoreai.com/industries/architecture): AI and CRM consulting for architecture firms: one pipeline for pursuits, proposal follow-up automation, contact migration, and CRM integration alongside Deltek Ajera.
 - [Engineering](https://www.urbancoreai.com/industries/engineering): AI and CRM consulting for engineering firms: pursuit pipelines, client relationship tracking, RFQ intake, marketing automation and website platforms your team can update.
 - [Construction](https://www.urbancoreai.com/industries/construction): AI and CRM consulting for general contractors: bid follow-up, ITB and sub-bid management, preconstruction support, RFI and daily report automation, closeout and dashboards.
 - [Commercial Real Estate](https://www.urbancoreai.com/industries/commercial-real-estate): AI and CRM consulting for CRE brokerages and investment firms: CRM migration, ownership verification against county records, BD automation, prospecting and deal document recovery.
+- [Real Estate Developers](https://www.urbancoreai.com/industries/developers): AI consulting for real estate developers: site and ownership research, entitlement tracking, contractor proposals, investor records and deal documents.
 - [About](https://www.urbancoreai.com/about): Urban Core AI Consulting was founded by Stephanie Cohen, a business development leader from national architecture firms and general contractors, with offices in Denver and Vancouver.
 - [Denver, CO](https://www.urbancoreai.com/ai-consultant-denver): Denver-based AI and CRM consulting for Colorado architecture, engineering, construction and commercial real estate firms. CRM implementation, AI agents and AI strategy.
 - [Vancouver, BC](https://www.urbancoreai.com/ai-consultant-vancouver): Vancouver-based AI and CRM consulting for British Columbia architecture, engineering, construction and commercial real estate firms. CRM implementation, AI agents and strategy.

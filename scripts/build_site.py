@@ -4,6 +4,12 @@
 Sources:
   content/case-studies/*.md  -> case-studies/<slug>.html and case-studies/index.html
   content/pages/*.md         -> <path>.html (services, industries, about, locations)
+  content/insights/*.md      -> insights/<slug>.html and insights/index.html
+
+Insights are published on a schedule. A post is built only once its front
+matter `date` has arrived in Denver time; until then it appears nowhere on the
+site. .github/workflows/publish-insights.yml rebuilds the site every week.
+To preview every written post, run:  INCLUDE_FUTURE=1 python3 scripts/build_site.py
 
 Run from the repo root:  python3 scripts/build_site.py
 Requires: pip install markdown
@@ -16,9 +22,11 @@ and refreshes sitemap.xml and llms.txt. Files whose front matter has
 """
 import html
 import json
+import os
 import re
-from datetime import date
+from datetime import datetime
 from pathlib import Path
+from zoneinfo import ZoneInfo
 
 import markdown
 
@@ -26,6 +34,32 @@ ROOT = Path(__file__).resolve().parent.parent
 SRC = ROOT / "content" / "case-studies"
 OUT = ROOT / "case-studies"
 SITE = "https://www.urbancoreai.com"
+INSIGHTS_SRC = ROOT / "content" / "insights"
+TODAY = datetime.now(ZoneInfo("America/Denver")).date().isoformat()
+INCLUDE_FUTURE = os.environ.get("INCLUDE_FUTURE") == "1"
+CHANGED = set()  # site paths whose HTML changed in this build
+
+
+def load_insights():
+    """Every insight whose publish date has arrived, newest first."""
+    posts = [parse_page(p) for p in sorted(INSIGHTS_SRC.glob("*.md"))] if INSIGHTS_SRC.exists() else []
+    posts = [p for p in posts if p.get("draft", "false").lower() != "true"
+             and (INCLUDE_FUTURE or p["date"] <= TODAY)]
+    return sorted(posts, key=lambda p: p["date"], reverse=True)
+
+
+def long_date(iso):
+    d = datetime.strptime(iso, "%Y-%m-%d")
+    return f"{d:%B} {d.day}, {d.year}"
+
+
+def write(path, text):
+    """Write a page and remember whether it changed, so lastmod stays honest."""
+    path.parent.mkdir(parents=True, exist_ok=True)
+    if not path.exists() or path.read_text() != text:
+        path.write_text(text)
+        rel = path.relative_to(ROOT).as_posix()
+        CHANGED.add("/" + re.sub(r"(/?index)?\.html$", "", rel))
 SECTORS = [
     ("cre", "Commercial Real Estate"),
     ("aec", "Architecture, Engineering &amp; Construction"),
@@ -105,22 +139,28 @@ NAV = """  <a href="#main" class="skip-link">Skip to content</a>
         <div class="nav-menu" id="menu-services">
           <a href="/services/ai-strategy">AI Strategy &amp; Readiness</a>
           <a href="/services/ai-agents">AI Agents &amp; Automation</a>
+          <a href="/services/agent-lab">Agent Lab</a>
+          <a href="/services/business-development-automation">BD Automation</a>
+          <a href="/services/pre-rfp-intelligence">Pre-RFP Intelligence</a>
           <a href="/services/crm-implementation">CRM Implementation</a>
         </div>
       </div>
       <div class="nav-group">
         <button class="nav-drop" type="button" aria-expanded="false" aria-controls="menu-industries">Industries<svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4.5 6 7.5l3-3"/></svg></button>
         <div class="nav-menu" id="menu-industries">
+          <a href="/industries/aec">AEC Firms</a>
           <a href="/industries/architecture">Architecture</a>
           <a href="/industries/engineering">Engineering</a>
           <a href="/industries/construction">Construction</a>
           <a href="/industries/commercial-real-estate">Commercial Real Estate</a>
+          <a href="/industries/developers">Real Estate Developers</a>
         </div>
       </div>
       <a href="/case-studies">Case Studies</a>
       <div class="nav-group">
         <button class="nav-drop" type="button" aria-expanded="false" aria-controls="menu-resources">Resources<svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4.5 6 7.5l3-3"/></svg></button>
         <div class="nav-menu" id="menu-resources">
+          <!--insights-->
           <a href="/use-cases">Use Cases</a>
           <a href="/guides">Guides</a>
           <a href="/workshops">Workshops</a>
@@ -145,16 +185,16 @@ CTA = """  <div class="cta-section">
 """
 
 SITE_LINKS = """  <div class="site-links">
-    <div><h4>Services</h4><a href="/services/ai-strategy">AI Strategy &amp; Readiness</a><a href="/services/ai-agents">AI Agents &amp; Automation</a><a href="/services/crm-implementation">CRM Implementation</a></div>
-    <div><h4>Industries</h4><a href="/industries/architecture">Architecture</a><a href="/industries/engineering">Engineering</a><a href="/industries/construction">Construction</a><a href="/industries/commercial-real-estate">Commercial Real Estate</a></div>
-    <div><h4>Resources</h4><a href="/use-cases">Use Cases</a><a href="/guides">Guides</a><a href="/workshops">Workshops</a><a href="/ai-readiness-scorer">Free AI Readiness Scorer</a></div>
+    <div><h4>Services</h4><a href="/services/ai-strategy">AI Strategy &amp; Readiness</a><a href="/services/ai-agents">AI Agents &amp; Automation</a><a href="/services/agent-lab">Agent Lab</a><a href="/services/business-development-automation">BD Automation</a><a href="/services/pre-rfp-intelligence">Pre-RFP Intelligence</a><a href="/services/crm-implementation">CRM Implementation</a></div>
+    <div><h4>Industries</h4><a href="/industries/aec">AEC Firms</a><a href="/industries/architecture">Architecture</a><a href="/industries/engineering">Engineering</a><a href="/industries/construction">Construction</a><a href="/industries/commercial-real-estate">Commercial Real Estate</a><a href="/industries/developers">Real Estate Developers</a></div>
+    <div><h4>Resources</h4><!--insights--><a href="/use-cases">Use Cases</a><a href="/guides">Guides</a><a href="/workshops">Workshops</a><a href="/ai-readiness-scorer">Free AI Readiness Scorer</a></div>
     <div><h4>Company</h4><a href="/about">About</a><a href="/case-studies">Case Studies</a><a href="/contact">Contact</a></div>
     <div><h4>Locations</h4><a href="/ai-consultant-denver">Denver, CO</a><a href="/ai-consultant-vancouver">Vancouver, BC</a></div>
   </div>
 """
 
 FOOTER = SITE_LINKS + """  <footer>
-    <span>© 2026 Urban Core AI Consulting · Denver, CO &amp; Vancouver, BC</span>
+    <span>© {YEAR} Urban Core AI Consulting · Denver, CO &amp; Vancouver, BC</span>
     <span>
       <a href="mailto:hello@urbancoreai.com">hello@urbancoreai.com</a>
       &nbsp;·&nbsp;
@@ -227,6 +267,27 @@ FOOTER = SITE_LINKS + """  <footer>
     })();
   </script>
 """
+
+
+def finish_chrome(has_insights):
+    """Fill the year, and link Insights only once a post is live."""
+    global NAV, SITE_LINKS, FOOTER
+    link = '<a href="/insights">Insights</a>'
+    NAV = NAV.replace("          <!--insights-->\n", f"          {link}\n" if has_insights else "")
+    SITE_LINKS = SITE_LINKS.replace("<!--insights-->", link if has_insights else "")
+    FOOTER = FOOTER.replace("<!--insights-->", link if has_insights else "").replace("{YEAR}", TODAY[:4])
+
+
+def sync_static_pages():
+    """Keep the menu, footer links and year on hand-written pages in step."""
+    nav = re.search(r'<nav aria-label="Main">.*?</nav>', NAV, re.S).group(0)
+    for name in ("index", "contact", "privacy", "terms", "outreachpolicy"):
+        path = ROOT / f"{name}.html"
+        text = path.read_text()
+        text = re.sub(r'<nav aria-label="Main">.*?</nav>', lambda m: nav, text, flags=re.S)
+        text = re.sub(r'  <div class="site-links">.*?\n  </div>\n', lambda m: SITE_LINKS, text, flags=re.S)
+        text = re.sub(r"© 20\d\d Urban", f"© {TODAY[:4]} Urban", text)
+        write(path, text)
 
 
 def head(title, description, url, schema, css):
@@ -456,9 +517,12 @@ def build_page(pg, all_cs, css):
                                    "priceSpecification": spec, "url": url}
     elif kind == "Article":
         graph.append({"@type": "Article", "headline": re.sub(r"<[^>]+>", "", pg["h1"]), "description": pg["meta_description"],
-                      "datePublished": pg.get("date", "2026-12-16"), "dateModified": pg.get("date", "2026-12-16"),
+                      "datePublished": pg.get("date", "2026-12-16"),
+                      "dateModified": pg.get("updated", pg.get("date", "2026-12-16")),
                       "url": url, "mainEntityOfPage": url, "image": f"{SITE}/social-card.png",
-                      "author": {"@type": "Person", "@id": f"{SITE}/#founder", "name": "Stephanie Cohen"},
+                      "author": {"@type": "Person", "@id": f"{SITE}/#founder", "name": "Stephanie Cohen",
+                                 "jobTitle": "Founder, Urban Core AI Consulting", "url": f"{SITE}/about",
+                                 "sameAs": ["https://www.linkedin.com/in/stephaniecohenco/"]},
                       "publisher": org_ref()})
     elif kind == "AboutPage":
         graph.append({"@type": "AboutPage", "name": pg["meta_title"], "url": url,
@@ -493,7 +557,7 @@ def build_page(pg, all_cs, css):
     crumb_mid = ""
     if "/" in pg["path"]:
         sec = pg["path"].split("/")[0]
-        hubs = {"use-cases": "Use Cases", "guides": "Guides"}
+        hubs = {"use-cases": "Use Cases", "guides": "Guides", "insights": "Insights"}
         crumb_mid = (f'<a href="/{sec}">{hubs[sec]}</a> / ' if sec in hubs else f'{sec.capitalize()} / ')
     return (head(pg["meta_title"], pg["meta_description"], url, schema, css) + NAV +
 f"""
@@ -520,6 +584,65 @@ f"""
 
 
 
+def insight_card(p):
+    return (f'        <a class="cs-card" href="/{p["path"]}">\n'
+            f'          <div class="tag">{p["topic"]}</div>\n'
+            f'          <h3>{html.escape(p["title"])}</h3>\n'
+            f'          <p>{p["dek"]}</p>\n'
+            f'          <div class="more">{long_date(p["date"])} · Read →</div>\n'
+            f'        </a>\n')
+
+
+def prepare_insight(p):
+    p["path"] = f"insights/{p['slug']}"
+    p["schema"] = "Article"
+    p["h1"] = p["title"]
+    p["crumb"] = re.sub(r"<[^>]+>", "", p["title"])
+    p["label"] = f"Insights · {p['topic']}"
+    byline = (f'<p><em>By <a href="/about">Stephanie Cohen</a>, founder of Urban Core AI Consulting, with a '
+              f'background at national architecture firms and general contractors. Published {long_date(p["date"])}.</em></p>\n')
+    p["body"] = byline + p["body"]
+    return p
+
+
+def build_insights_hub(posts, css):
+    url = f"{SITE}/insights"
+    title = "Insights: Practical AI for AEC and Commercial Real Estate | Urban Core AI"
+    desc = ("Weekly articles on AI agents, automation, data and winning work for architecture, "
+            "engineering, construction and commercial real estate firms, by Stephanie Cohen.")
+    schema = {"@context": "https://schema.org", "@graph": [
+        {"@type": "CollectionPage", "name": "Insights", "url": url, "description": desc,
+         "isPartOf": {"@id": f"{SITE}/#website"}, "publisher": org_ref(),
+         "hasPart": [{"@type": "Article", "headline": p["title"], "url": f"{SITE}/{p['path']}"} for p in posts]},
+        {"@type": "BreadcrumbList", "itemListElement": [
+            {"@type": "ListItem", "position": 1, "name": "Home", "item": f"{SITE}/"},
+            {"@type": "ListItem", "position": 2, "name": "Insights", "item": url}]}]}
+    return (head(title, desc, url, schema, css) + NAV +
+f"""
+  <main id="main">
+  <div class="hero">
+    <div class="crumbs"><a href="/">Home</a> / Insights</div>
+    <div class="hero-label">Insights</div>
+    <h1>Practical AI <em>for the built environment.</em></h1>
+    <p class="hero-sub">One article a week for architecture, engineering, construction and commercial real estate leaders, with sources you can check.</p>
+  </div>
+  <hr class="divider"/>
+  <section>
+    <div class="container">
+      <div class="card-grid">
+{"".join(insight_card(p) for p in posts)}      </div>
+    </div>
+  </section>
+
+{CTA}
+  </main>
+
+{FOOTER}
+</body>
+</html>
+""")
+
+
 def build_scorer(css):
     src = ROOT / "content" / "scorer.html"
     if not src.exists():
@@ -535,55 +658,74 @@ def build_scorer(css):
             {"@type": "ListItem", "position": 1, "name": "Home", "item": f"{SITE}/"},
             {"@type": "ListItem", "position": 2, "name": "AI Readiness Scorer", "item": url}]}]}
     page = head(title, desc, url, schema, css) + NAV + '\n  <main id="main">\n' + src.read_text() + "\n  </main>\n\n" + FOOTER + "</body>\n</html>\n"
-    (ROOT / "ai-readiness-scorer.html").write_text(page)
+    write(ROOT / "ai-readiness-scorer.html", page)
     return True
 
 
-def refresh_sitemap(all_cs, pages=()):
-    today = date.today().isoformat()
-    urls = [("/", today), ("/ai-readiness-scorer", today), ("/case-studies", today)]
-    urls += [(f"/case-studies/{c['slug']}", c["date"]) for c in all_cs]
-    urls += [(f"/{p['path']}", today) for p in pages]
-    urls += [("/contact", today), ("/privacy", today), ("/terms", today)]
-    body = "".join(f"  <url>\n    <loc>{SITE}{u}</loc>\n    <lastmod>{d}</lastmod>\n  </url>\n" for u, d in urls)
-    (ROOT / "sitemap.xml").write_text(
+def refresh_sitemap(all_cs, pages=(), posts=()):
+    path = ROOT / "sitemap.xml"
+    old = dict(re.findall(r"<loc>(.*?)</loc>\s*<lastmod>(.*?)</lastmod>", path.read_text())) if path.exists() else {}
+    urls = ["/", "/ai-readiness-scorer", "/case-studies"]
+    urls += [f"/case-studies/{c['slug']}" for c in all_cs]
+    urls += [f"/{p['path']}" for p in pages]
+    urls += (["/insights"] if posts else []) + [f"/{p['path']}" for p in posts]
+    urls += ["/contact", "/privacy", "/terms"]
+    body = ""
+    for u in urls:
+        # lastmod moves only when the page itself changed.
+        mod = TODAY if u in CHANGED else old.get(SITE + u, TODAY)
+        body += f"  <url>\n    <loc>{SITE}{u}</loc>\n    <lastmod>{mod}</lastmod>\n  </url>\n"
+    path.write_text(
         '<?xml version="1.0" encoding="UTF-8"?>\n'
         '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + body + "</urlset>\n")
 
 
-def refresh_llms(all_cs, pages=()):
+def refresh_llms(all_cs, pages=(), posts=()):
     lines = ["# Urban Core AI Consulting", "",
-             "> Practical AI and CRM implementation for AEC and commercial real estate teams. "
-             "Improve business development, relationship tracking and everyday operations. "
+             "> AI consulting and automation for AEC and commercial real estate firms: AI agents, "
+             "business development automation, project intelligence and CRM implementation. "
              "Offices in Denver, CO and Vancouver, BC.", "",
              "## Pages", "",
              f"- [Home]({SITE}/)", f"- [Free AI Readiness Scorer]({SITE}/ai-readiness-scorer)", f"- [Case Studies]({SITE}/case-studies)", f"- [Contact]({SITE}/contact)"]
     lines += [f"- [{p['crumb']}]({SITE}/{p['path']}): {p['meta_description']}" for p in pages]
     lines += ["", "## Case Studies", ""]
     lines += [f"- [{c['title']}]({SITE}/case-studies/{c['slug']}): {c['key_result']}" for c in all_cs]
+    if posts:
+        lines += ["", "## Insights", ""]
+        lines += [f"- [{p['title']}]({SITE}/{p['path']}): {p['meta_description']}" for p in posts]
     lines += ["", "## Policies", "", f"- [Privacy Policy]({SITE}/privacy)", f"- [Terms & Conditions]({SITE}/terms)", ""]
     (ROOT / "llms.txt").write_text("\n".join(lines))
 
 
 def main():
+    posts = [prepare_insight(p) for p in load_insights()]
+    finish_chrome(bool(posts))
+    sync_static_pages()
     css = base_css()
     all_cs = [parse(p) for p in sorted(SRC.glob("*.md"))]
     all_cs = [c for c in all_cs if c.get("draft", "false").lower() != "true"]
     all_cs.sort(key=lambda c: int(c["order"]))
     OUT.mkdir(exist_ok=True)
     for cs in all_cs:
-        (OUT / f"{cs['slug']}.html").write_text(build_article(cs, all_cs, css))
-    (OUT / "index.html").write_text(build_hub(all_cs, css))
+        write(OUT / f"{cs['slug']}.html", build_article(cs, all_cs, css))
+    write(OUT / "index.html", build_hub(all_cs, css))
     pages = [parse_page(p) for p in sorted(PAGES_SRC.glob("*.md"))] if PAGES_SRC.exists() else []
     pages.sort(key=lambda p: int(p.get("order", 99)))
     for pg in pages:
         out = ROOT / (f"{pg['path']}/index.html" if pg.get("hub") == "true" else f"{pg['path']}.html")
-        out.parent.mkdir(parents=True, exist_ok=True)
-        out.write_text(build_page(pg, all_cs, css))
+        write(out, build_page(pg, all_cs, css))
+    live = {f"{p['slug']}.html" for p in posts} | ({"index.html"} if posts else set())
+    for stale in (ROOT / "insights").glob("*.html"):
+        if stale.name not in live:
+            stale.unlink()
+    for p in posts:
+        write(ROOT / f"{p['path']}.html", build_page(p, all_cs, css))
+    if posts:
+        write(ROOT / "insights" / "index.html", build_insights_hub(posts, css))
     build_scorer(css)
-    refresh_sitemap(all_cs, pages)
-    refresh_llms(all_cs, pages)
-    print(f"Built {len(all_cs)} case studies + hub, {len(pages)} pages")
+    refresh_sitemap(all_cs, pages, posts)
+    refresh_llms(all_cs, pages, posts)
+    print(f"Built {len(all_cs)} case studies + hub, {len(pages)} pages, {len(posts)} insights")
 
 
 if __name__ == "__main__":

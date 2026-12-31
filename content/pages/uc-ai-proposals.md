@@ -34,7 +34,7 @@ It doesn't decide whether to pursue, set win themes or submit anything. It doesn
 
 ## How we build it
 
-We start with your library and a handful of recent submittals, test drafts against what your team actually submitted, and tune the setup until the first drafts are worth editing. This often pairs with [RFQ and RFP intake automation](/use-cases/rfq-intake-automation). Pricing: as an [AI agent program](/services/ai-agents) from $1,500 per month, after an initial setup scoped with you.
+We start with your library and a handful of recent submittals, test drafts against what your team actually submitted, and tune the setup until the first drafts are worth editing. This often pairs with [RFQ and RFP intake automation](/use-cases/rfq-intake-automation). Pricing: through the [Agent Lab](/services/agent-lab) at $4,500 per month, after an initial setup scoped with you.
 
 ## Frequently Asked Questions
 
