@@ -14,7 +14,7 @@ related_heading: CRE data work we've delivered
 
 Prospecting lives or dies on data quality. Brokers call the owner listed in the CRM and learn the building sold years ago. They text a number that turns out to be a landline. Two brokers work the same owner from opposite ends. And every hour spent looking up who owns a building on the county website is an hour not spent on the phone.
 
-In one brokerage we worked with, 78% of the ownership records in the CRM disagreed with the county.
+In one brokerage we worked with, 78% of the records that had an owner in both the CRM and the county file disagreed.
 
 ## What the automation does
 

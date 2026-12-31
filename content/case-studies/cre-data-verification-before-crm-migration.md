@@ -5,10 +5,10 @@ sector: cre
 order: 1
 date: 2026-12-15
 meta_title: CRE CRM Data Verification Before Migration | Case Study
-meta_description: A CRE brokerage checked 18,000 property ownership records against county data before a CRM migration and found 78% disagreed. How we verified it in 3–4 weeks.
+meta_description: A CRE brokerage checked 18,000 property ownership records against county data before a CRM migration. Where both listed an owner, 78% disagreed. How we verified it in 3–4 weeks.
 ---
 # How a CRE Brokerage Avoided Migrating 20 Years of Bad Data
-A commercial real estate firm was ready to move to a new CRM. We checked their ownership records against public sources first, and found that 78% of them disagreed with the county.
+A commercial real estate firm was ready to move to a new CRM. We checked their ownership records against public sources first, and found that where both sources listed an owner, 78% of the records disagreed.
 ## At a Glance
 - Industry: Commercial real estate, brokerage and investment sales
 - Firm profile: Fewer than ten brokers, Mountain West
@@ -35,7 +35,7 @@ By then a move to a new CRM was already planned, and the default approach, as it
 
 **Nothing was deleted, and everything got a label.** Each record carries a field recording how it was verified, or stating plainly that it could not be. Records that failed went into clearly labeled files rather than the bin, since a property nobody can confirm today may still hold notes worth keeping. We finished with a blind quality check, pulling 25 verified records at random and re-checking each against county systems by hand. All 25 were correct.
 ## The Results
-Ownership was the headline. Among properties where both the CRM and the county had an owner recorded, only 9% matched. Another 11% came close, usually the same person behind a differently named entity. What remained, 78% of the total, disagreed outright, which in most cases means the building changed hands and the CRM never caught up.
+Ownership was the headline. Among properties where both the CRM and the county had an owner recorded, only 9% matched. Another 11% came close, usually the same person behind a differently named entity. What remained, 78% of those records, disagreed outright, which in most cases means the building changed hands and the CRM never caught up.
 
 - Roughly 18,000 properties now carry a verified owner of record, along with mailing address, parcel number, assessed value and sale history
 - Close to 8,000 of those owners were information the CRM had never held at all
@@ -48,8 +48,8 @@ Three to four weeks after starting, the firm went live in its new CRM with data 
 ## Why It Matters for Firms Like Yours
 Replacing a CRM makes it tempting to treat data as a migration step, something the implementation handles on the way to the real work. That gets it backwards. Your data is the asset. A CRM is just where you keep it.
 
-Build a new system on records that are three-quarters wrong and you fix nothing. You make the problem harder to see, because the interface is clean and the numbers look current. Brokers lose confidence within weeks, drift back to their own spreadsheets, and the firm ends up paying for software nobody opens.
+Build a new system on records nobody has checked and you fix nothing. You make the problem harder to see, because the interface is clean and the numbers look current. Brokers lose confidence within weeks, drift back to their own spreadsheets, and the firm ends up paying for software nobody opens.
 
 Verification also costs less than most owners expect. Nearly all the ownership data here came from county assessor records, which are free and public. What you pay for is knowing where to look and staying disciplined about what counts as verified.
 
-So if you are weighing a CRM change, give the data its own phase, its own scope and its own sign-off. Find out what you have before deciding where to put it. That first phase often pays for itself, because it tells you something about your own market you did not know. Here, it was that four out of five buildings in the pipeline had quietly changed hands.
+So if you are weighing a CRM change, give the data its own phase, its own scope and its own sign-off. Find out what you have before deciding where to put it. That first phase often pays for itself, because it tells you something about your own market you did not know. Here, it was that in about four out of five records with an owner in both places, the CRM and the county named different people.
