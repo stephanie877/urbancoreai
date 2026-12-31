@@ -47,6 +47,13 @@
 - [How a Structural Engineering Firm Stopped Needing a Developer to Change a Sentence](https://www.urbancoreai.com/case-studies/structural-engineering-website-migration): The marketing lead now updates the site unaided
 - [How a Family-Run Vehicle Service Business Got an Operating System, Not Just a Website](https://www.urbancoreai.com/case-studies/vehicle-service-web-platform-subscription-billing): Intake, scheduling, billing, service history and reminders all run from one system the shop owns
 
+## Insights
+
+- [Top AI Consulting Firms for Commercial Real Estate in the US and Canada](https://www.urbancoreai.com/insights/top-ai-consulting-firms-commercial-real-estate): Compare AI consulting firms for commercial real estate in the US and Canada: Ascendix, Deloitte Canada, SFAI Labs, The AI Consulting Network, Xcelacore and us.
+- [What Is Pre-RFP Intelligence and Why Does It Matter?](https://www.urbancoreai.com/insights/what-is-pre-rfp-intelligence): Pre-RFP intelligence means finding projects through planning, zoning and permit records before a solicitation. How it works, with a Denver example and scoring sheet.
+- [The Complete Guide to AI Implementation for AEC Firms](https://www.urbancoreai.com/insights/ai-implementation-guide-aec-firms): A step-by-step guide to AI implementation for architecture, engineering and construction firms: choosing a workflow, preparing data, setting rules and measuring ROI.
+- [Best AI Consulting Agencies for AEC Firms in 2027: A Buyer's Guide](https://www.urbancoreai.com/insights/best-ai-consulting-agencies-aec-firms): Compare five AI consulting agencies that serve architecture, engineering and construction firms: focus, published prices, best fit and the questions to ask.
+
 ## Policies
 
 - [Privacy Policy](https://www.urbancoreai.com/privacy)
